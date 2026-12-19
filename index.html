@@ -305,6 +305,7 @@ footer a{color:inherit}
     <p class="sub" id="rmStatus"></p>
     <div class="row" style="margin-top:8px"><button class="btn pri" id="rmOn"></button><button class="btn" id="rmTest" data-t="rmTest"></button></div>
     <div class="pills" id="rmPr" role="group" data-ta="prayers"></div>
+    <p class="sub" id="apkBox" hidden><span data-t="apkTxt"></span> <a href="https://github.com/hassanmamoon0-cloud/maan-fil-janna/releases/download/android-latest/maan-fil-janna.apk" data-t="apkLink"></a></p>
     <label for="rmMin"><span data-t="rmBefore"></span>
      <select id="rmMin"></select>
     </label>
@@ -448,6 +449,10 @@ const T = {
   rmTitle:"تذكير «لسه ماصلتش؟»",rmEnable:"فعّل التذكير",rmDisable:"إيقاف التذكير",rmTest:"اسمع الرسالة",rmBefore:"قبل ما الوقت يخلص بـ",
   rmOffTxt:"التذكير متوقف. فعّله عشان تسمع رسالة صوتية قبل ما وقت كل صلاة يخلص.",
   rmOnTxt:"التذكير شغّال ✓ هتسمع رسالة صوتية قبل ما وقت كل صلاة يخلص، طول ما الأبلكيشن مفتوح أو شغّال في الخلفية.",
+  rmOnN:"التذكير شغّال ✓ هيجيلك إشعار برسالة صوتية قبل ما وقت كل صلاة يخلص، حتى لو التطبيق مقفول. خلّي صوت الإشعارات عالي.",
+  adOnN:"التنبيه شغّال ✓ هيجيلك إشعار بصوت وقت الصلوات المختارة، حتى لو التطبيق مقفول.",
+  apkTxt:"عايز التذكير ييجي والتطبيق مقفول خالص؟",apkLink:"نزّل تطبيق الأندرويد",
+  chRm:"تذكير «لسه ماصلتش؟»",chAdhan:"تنبيه الأذان",chPre:"قبل الأذان",
   rmMsg:"لو لسه ماصلتش {p}، باقي {m} على {e}. معًا للجنة",rmSay:"لو لسه ما صلّيتش {p}، فاضل {m} على {e}. معًا للجنة.",
   mw:{5:"خمس دقايق",10:"عشر دقايق",15:"ربع ساعة",20:"تلت ساعة",30:"نص ساعة"},
   end:{fajr:"الشروق",dhuhr:"العصر",asr:"المغرب",maghrib:"العشاء",isha:"نص الليل"},
@@ -487,6 +492,10 @@ const T = {
   rmTitle:"“Haven't prayed yet?” reminder",rmEnable:"Turn on reminder",rmDisable:"Turn off reminder",rmTest:"Play message",rmBefore:"Remind me before the time ends by",
   rmOffTxt:"The reminder is off. Turn it on to hear a voice message before each prayer's time ends.",
   rmOnTxt:"Reminder is on ✓ You'll hear a voice message before each prayer's time ends, while the app is open or running in the background.",
+  rmOnN:"Reminder is on ✓ You'll get a notification before each prayer's time ends, even when the app is closed. Keep notification volume up.",
+  adOnN:"Alerts are on ✓ You'll get a notification with sound at the selected prayer times, even when the app is closed.",
+  apkTxt:"Want the reminder even when the app is fully closed?",apkLink:"Download the Android app",
+  chRm:"\"Haven't prayed yet?\" reminder",chAdhan:"Adhan alerts",chPre:"Before adhan",
   rmMsg:"If you haven't prayed {p} yet, {m} left until {e}. Together to Jannah",rmSay:"If you haven't prayed {p} yet, there are {m} left until {e}. Together to Jannah.",
   mw:{5:"5 minutes",10:"10 minutes",15:"15 minutes",20:"20 minutes",30:"30 minutes"},
   end:{fajr:"sunrise",dhuhr:"Asr",asr:"Maghrib",maghrib:"Isha",isha:"midnight"},
@@ -719,7 +728,10 @@ const toast = m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clear
 const copy = async m=>{try{await navigator.clipboard.writeText(m);toast(t("copied"))}catch(e){toast(t("noCopy"))}};
 const buzz = ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const KEY = "maan-fil-janna";
-const save = ()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// داخل تطبيق الأندرويد (Capacitor) بنستخدم إشعارات النظام المجدولة
+const LN=(()=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;
+ return (window.capacitorLocalNotifications&&capacitorLocalNotifications.LocalNotifications)||(C.Plugins&&C.Plugins.LocalNotifications)||(C.registerPlugin?C.registerPlugin("LocalNotifications"):null)}catch(e){return null}})();
+const save = ()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof nativeSchedule==="function")nativeSchedule()};
 const load = d=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}o=o||d;
  if(o&&typeof o==="object"&&o.v!==2){o.country=o.city===27?CUSTOM:0;o.city=o.city<16?o.city:0;o.v=2}
  if(o&&typeof o==="object"){S={...S,...o,t:{...S.t,...(o.t||{})},ad:{...S.ad,...(o.ad||{}),p:{...S.ad.p,...((o.ad||{}).p||{})}},rm:{...S.rm,...(o.rm||{}),p:{...S.rm.p,...((o.rm||{}).p||{})}}}}
@@ -951,7 +963,7 @@ function fireAdhan(k,pre){
  notify(title,body);buzz([200,100,200]);
 }
 function checkAdhan(){
- const A=S.ad;if(!A.on||!cur||!cur.at)return;const now=Date.now(),day=new Date(cur.day).toISOString().slice(0,10);
+ const A=S.ad;if(LN||!A.on||!cur||!cur.at)return;const now=Date.now(),day=new Date(cur.day).toISOString().slice(0,10);
  for(const k of P5){if(!A.p[k])continue;
   for(const pre of A.pre?[+A.pre,0]:[0]){const at=cur.at[k]-pre*60000,key=day+k+pre;
    if(now>=at&&now-at<90000&&!A.fired[key]){A.fired[key]=1;
@@ -968,14 +980,24 @@ function speak(text){
   ss.cancel();ss.speak(u);return true}catch(e){return false}
 }
 function rmText(k,say){const m=S.rm.min,mw=t("mw")[m]||t("mw")[10];return t(say?"rmSay":"rmMsg",{p:t("p")[k],m:mw,e:t("end")[k]})}
+let vAudio=null;
+function stopVoice(){try{vAudio&&vAudio.pause()}catch(e){}vAudio=null;try{speechSynthesis.cancel()}catch(e){}}
+function sayReminder(k){
+ const tts=()=>{if(!speak(rmText(k,true)))chime()};
+ if(en()){tts();return}
+ stopVoice();const a=vAudio=new Audio(`voice/rm_${k}_${[5,10,15,20,30].includes(+S.rm.min)?+S.rm.min:10}.mp3`);
+ a.addEventListener("error",()=>{if(vAudio===a){vAudio=null;tts()}},{once:true});
+ a.play().catch(()=>{if(vAudio===a){vAudio=null;tts()}});
+}
 function fireReminder(k){
  const msg=rmText(k,false);
  $("alTxt").textContent=msg;$("alarm").hidden=false;
- chime();setTimeout(()=>{if(!speak(rmText(k,true)))chime()},1300);
+ if(LN){sayReminder(k);return}
+ chime();setTimeout(()=>sayReminder(k),1300);
  notify(msg,cur?t("byTime",{c:cur.p.name}):"");buzz([150,80,150,80,300]);
 }
 function checkReminder(){
- const R0=S.rm;if(!R0.on||!cur||!cur.dl)return;const now=Date.now();
+ const R0=S.rm;if(LN||!R0.on||!cur||!cur.dl)return;const now=Date.now();
  for(const k of P5){if(!R0.p[k])continue;
   const at=cur.dl[k]-R0.min*60000,key="rm"+cur.dk+k;
   if(at<=cur.at[k])continue;
@@ -986,7 +1008,8 @@ function renderRm(){
  $("rmPr").innerHTML=P5.map(k=>`<button data-p="${k}" aria-pressed="${!!R0.p[k]}">${esc(t("p")[k])}</button>`).join("");
  $("rmMin").innerHTML=[5,10,15,20,30].map(n=>`<option value="${n}">${esc(t("mw")[n])}</option>`).join("");$("rmMin").value=R0.min;
  $("rmOn").textContent=R0.on?t("rmDisable"):t("rmEnable");
- $("rmStatus").textContent=R0.on?t("rmOnTxt"):t("rmOffTxt");
+ $("rmStatus").textContent=R0.on?t(LN?"rmOnN":"rmOnTxt"):t("rmOffTxt");
+ $("apkBox").hidden=!!LN;
 }
 function renderAd(){
  const A=S.ad;
@@ -994,7 +1017,48 @@ function renderAd(){
  $("adPre").value=A.pre;
  let perm="";try{perm="Notification" in window?Notification.permission:"x"}catch(e){perm="x"}
  $("adOn").textContent=A.on?t("adDisable"):t("adEnable");
- $("adStatus").textContent=!A.on?t("adOffTxt"):perm==="granted"?t("adGranted"):t("adNoPerm");
+ $("adStatus").textContent=!A.on?t("adOffTxt"):LN?t("adOnN"):perm==="granted"?t("adGranted"):t("adNoPerm");
+}
+
+/* ---------- تطبيق الأندرويد: إشعارات مجدولة / Android app: scheduled notifications ---------- */
+let nsT=0,nsSig="";
+function nativeSchedule(){if(!LN)return;clearTimeout(nsT);nsT=setTimeout(doSchedule,900)}
+async function doSchedule(){
+ const sig=JSON.stringify([S.country,S.city,S.lat,S.lng,S.method,S.asr,S.lang,S.rm,S.ad.on,S.ad.pre,S.ad.p]);
+ if(sig===nsSig&&Date.now()-doSchedule.last<6*3600000)return;
+ try{
+  const pend=await LN.getPending();
+  if(pend&&pend.notifications&&pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+  const p=place(),now=Date.now(),list=[],chans={};
+  if(p)for(let d=0;d<14;d++){
+   const a=dayTimes(p,new Date(now+d*86400000)).at,nf=dayTimes(p,new Date(now+(d+1)*86400000)).at.fajr;
+   const dl={fajr:a.sunrise,dhuhr:a.asr,asr:a.maghrib,maghrib:a.isha,isha:a.maghrib+(nf-a.maghrib)/2};
+   P5.forEach((k,i)=>{
+    const add=(id,at,ch,title)=>{if(at>now+5000){list.push({id,title,body:t("byTime",{c:p.name}),at,ch})}};
+    if(S.rm.on&&S.rm.p[k]){const at=dl[k]-S.rm.min*60000;if(at>a[k]){const ch=en()?"rm_en":`rm_${k}_${S.rm.min}`;chans[ch]=1;add(100000+d*10+i,at,ch,rmText(k,false))}}
+    if(S.ad.on&&S.ad.p[k]){chans.adhan=1;add(200000+d*10+i,a[k],"adhan",t("alNow",{p:t("p")[k]}));
+     if(+S.ad.pre){chans.adpre=1;add(300000+d*10+i,a[k]-S.ad.pre*60000,"adpre",t("alPre",{m:N(S.ad.pre),p:t("p")[k]}))}}
+   });
+  }
+  try{const have=(await LN.listChannels()).channels||[];
+   for(const c of have)if(/^(rm_|adhan|adpre)/.test(c.id)&&!chans[c.id])await LN.deleteChannel({id:c.id})}catch(e){}
+  for(const id in chans){
+   const voice=/^rm_(fajr|dhuhr|asr|maghrib|isha)_\d+$/.test(id);
+   await LN.createChannel({id,name:id.startsWith("rm_")?t("chRm")+(voice?" · "+t("p")[id.split("_")[1]]+" · "+t("mw")[id.split("_")[2]]:""):id==="adhan"?t("chAdhan"):t("chPre"),
+    importance:5,visibility:1,vibration:true,lights:true,lightColor:"#d4a64a",...(voice?{sound:id+".mp3"}:{})});
+  }
+  if(list.length)await LN.schedule({notifications:list.map(n=>({id:n.id,title:n.title,body:n.body,channelId:n.ch,smallIcon:"ic_stat_notify",iconColor:"#0d3b2c",
+   schedule:{at:new Date(n.at),allowWhileIdle:true}}))});
+  nsSig=sig;doSchedule.last=Date.now();
+ }catch(e){console.warn("schedule",e)}
+}
+doSchedule.last=0;
+async function nativeSetup(){
+ if(!LN)return;
+ try{const pr=await LN.checkPermissions();if(pr.display!=="granted"&&(S.rm.on||S.ad.on))await LN.requestPermissions()}catch(e){}
+ try{if(LN.checkExactNotificationSetting){const x=await LN.checkExactNotificationSetting();if(x&&x.exact_alarm==="denied"&&!localStorage.getItem(KEY+"-exact")){localStorage.setItem(KEY+"-exact","1");await LN.changeExactNotificationSetting()}}}catch(e){}
+ nativeSchedule();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)nativeSchedule()});
 }
 
 /* ================= التثبيت / Install & offline ================= */
@@ -1010,7 +1074,7 @@ async function offState(){
  }catch(e){}
 }
 async function setupSW(){
- try{if(!("serviceWorker" in navigator)||!/^https?:/.test(location.protocol))return;
+ try{if(LN||!("serviceWorker" in navigator)||!/^https?:/.test(location.protocol))return;
   await navigator.serviceWorker.register("sw.js");offState();
  }catch(e){}
 }
@@ -1116,24 +1180,24 @@ function start(hotData){
  $("adPre").onchange=e=>{S.ad.pre=+e.target.value;save()};
  $("adOn").onclick=async()=>{
   if(S.ad.on){S.ad.on=0;save();renderAd();return}
-  chime();
-  try{if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission()}catch(e){}
+  if(!LN)chime();
+  try{if(LN)await LN.requestPermissions();else if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission()}catch(e){}
   S.ad.on=1;save();renderAd();toast(t("adOnToast"))};
  $("adTest").onclick=()=>fireAdhan(cur?cur.nk:"dhuhr",0);
- $("alStop").onclick=()=>{stopSound();try{speechSynthesis.cancel()}catch(e){}$("alarm").hidden=true};
+ $("alStop").onclick=()=>{stopSound();stopVoice();$("alarm").hidden=true};
  $("rmPr").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;S.rm.p[b.dataset.p]=S.rm.p[b.dataset.p]?0:1;save();renderRm()};
  $("rmMin").onchange=e=>{S.rm.min=+e.target.value;save()};
  $("rmOn").onclick=async()=>{
   if(S.rm.on){S.rm.on=0;save();renderRm();return}
-  speak(" ");chime();
-  try{if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission()}catch(e){}
+  if(!LN){speak(" ");chime()}
+  try{if(LN)await LN.requestPermissions();else if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission()}catch(e){}
   S.rm.on=1;save();renderRm();toast(t("adOnToast"))};
  $("rmTest").onclick=()=>{const k=cur?(P5.find(x=>cur.at[x]<=Date.now()&&cur.dl[x]>Date.now())||"dhuhr"):"dhuhr";fireReminder(k)};
  document.addEventListener("pointerdown",function once(){try{if(S.rm.on&&"Notification" in window&&Notification.permission==="default")Notification.requestPermission().then(renderRm)}catch(e){}document.removeEventListener("pointerdown",once)},{once:true});
  $("installBtn").onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;$("installBtn").classList.remove("on")};
  $("offBtn").onclick=downloadAll;
 
- setFont();applyLang();route();setupSW();
+ setFont();applyLang();route();setupSW();nativeSetup();
  addEventListener("hashchange",route);
  setInterval(tick,1000);
  setInterval(renderTimes,60000);

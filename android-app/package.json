@@ -1,0 +1,18 @@
+{
+  "name": "maan-fil-janna-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Android wrapper for معًا في الجنة (Together in Jannah)",
+  "scripts": {
+    "prepare-www": "bash prepare.sh",
+    "sync": "bash prepare.sh && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/local-notifications": "9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}
