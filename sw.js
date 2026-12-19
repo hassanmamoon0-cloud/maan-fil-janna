@@ -1,5 +1,5 @@
 // خدمة العمل بدون إنترنت لتطبيق «معًا في الجنة»
-const SHELL = "maan-shell-v2";
+const SHELL = "maan-shell-v3";
 const QURAN = "maan-quran";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
