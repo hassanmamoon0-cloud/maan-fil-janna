@@ -1,7 +1,8 @@
 {
-  "name": "معًا في الجنة",
+  "id": "./index.html",
+  "name": "معًا في الجنة - Together in Jannah",
   "short_name": "معًا في الجنة",
-  "description": "مواقيت الصلاة لكل الدول العربية، القرآن الكريم مع التلاوات، الأذكار والسبحة، الأدعية والأحاديث، وقصص الأنبياء.",
+  "description": "مواقيت الصلاة لكل الدول العربية مع تنبيه الأذان، والقرآن الكريم بالتلاوات والترجمة الإنجليزية، والأذكار والسبحة، والأدعية والأحاديث، وقصص الأنبياء. Prayer times, Quran, adhkar and stories of the prophets in Arabic and English.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
@@ -10,9 +11,53 @@
   "orientation": "portrait",
   "background_color": "#0d3b2c",
   "theme_color": "#0d3b2c",
+  "categories": [
+    "lifestyle",
+    "books",
+    "education"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "store/ar-1-prayer.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "store/ar-2-quran.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "store/en-1-prayer.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "store/en-2-quran.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
   ]
 }

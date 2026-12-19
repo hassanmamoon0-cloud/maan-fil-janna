@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>معًا في الجنة</title>
-<meta name="claude:search" content="تطبيق إسلامي باللغة العربية اسمه معًا في الجنة: مواقيت الصلاة لكل الدول العربية حسب الدولة والمدينة مع العد التنازلي واتجاه القبلة، وقراءة القرآن الكريم بالسور والآيات مع الاستماع لتلاوات قرّاء مشهورين، وتنبيه بصوت وإشعار وقت الأذان، وأذكار الصباح والمساء مع سبحة إلكترونية، وأدعية وأحاديث، وقصص الأنبياء. تصميم أخضر زمردي داكن مع ذهبي وقبة ومحراب، ويتثبّت على الموبايل كتطبيق ويعمل بدون إنترنت.">
+<meta name="claude:search" content="تطبيق إسلامي بالعربي والإنجليزي اسمه معًا في الجنة (Together in Jannah): مواقيت الصلاة لكل الدول العربية مع العد التنازلي واتجاه القبلة وتنبيه الأذان، وقراءة القرآن الكريم مع الترجمة الإنجليزية والاستماع لتلاوات قرّاء مشهورين، وأذكار الصباح والمساء مع سبحة إلكترونية، وأدعية وأحاديث، وقصص الأنبياء. تصميم أخضر زمردي داكن مع ذهبي وقبة ومحراب، ويتثبّت على الموبايل ويعمل بدون إنترنت.">
 <meta name="theme-color" content="#0d3b2c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -176,14 +176,29 @@ body.playing{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .alarm b{font-size:18px}
 .alarm .btn{background:#241800;color:#fff;border-color:#241800}
 .install{display:none}.install.on{display:inline-flex}
+/* language */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lang{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff44;background:#ffffff14;color:#f6efdc;font-weight:700;font-size:15px;flex:none}
+:root[lang=en] .brand{font-family:Amiri,serif;font-size:clamp(34px,6vw,50px)}
+.tr{direction:ltr;text-align:left;font:400 16px/1.6 Cairo,"Segoe UI",sans-serif;margin:.2em 0 .7em;color:var(--ink)}
+.tr[hidden]{display:none}
+.ayat.en{text-align:start;text-align-last:auto;line-height:1.6}
+.vb{display:block;padding:12px 6px;border-bottom:1px solid var(--line)}
+.vb .ar{font-size:var(--qs);line-height:2.1;text-align:right}
+.sbtn b.lat{font:700 17px/1.3 Cairo,sans-serif}
+.sbtn .arn{font:400 18px Amiri,serif;color:var(--mute)}
 .toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom,0px));inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;background:#14261e;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .toast.on{opacity:1}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:20px 16px}
 footer a{color:inherit}
 
 @media (max-width:720px){
- .hero .wrap{grid-template-columns:minmax(0,1fr) 120px}
- .art svg{max-height:200px}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .art{position:absolute;inset-inline-end:16px;bottom:0;width:104px}
+ .art svg{max-height:150px}
+ .next{padding-inline-end:116px}
+ .next .nm{font-size:clamp(26px,7.4vw,40px)}
+ .brand{font-size:clamp(36px,10vw,52px)}
  .times ul{grid-template-columns:repeat(3,minmax(0,1fr))}
  .tsb{grid-template-columns:minmax(0,1fr)}
  .tsb .side{text-align:center}
@@ -194,42 +209,29 @@ footer a{color:inherit}
 </head>
 <body>
 
-<!-- ============ الرئيسية ============ -->
+<!-- ============ الرئيسية / Home ============ -->
 <main id="v-home" class="view on">
  <header class="hero">
   <div class="wrap">
    <div>
-    <h1 class="brand">معًا في الجنة</h1>
+    <div class="top"><h1 class="brand" data-t="brand">معًا في الجنة</h1><button class="lang" id="langBtn" lang="en">English</button></div>
     <div class="dates" id="dates"></div>
     <div class="loc">
-     <select id="country" aria-label="الدولة"></select>
-     <select id="city" aria-label="المدينة"></select>
+     <select id="country" data-ta="country"></select>
+     <select id="city" data-ta="city"></select>
     </div>
-    <details class="calc"><summary>طريقة الحساب</summary><div class="loc" style="margin-top:8px">
-     <select id="method" aria-label="طريقة الحساب">
-      <option value="egypt">الهيئة المصرية للمساحة</option>
-      <option value="umm">أم القرى</option>
-      <option value="mwl">رابطة العالم الإسلامي</option>
-      <option value="kuwait">الكويت</option>
-      <option value="gulf">الإمارات والخليج</option>
-      <option value="qatar">قطر</option>
-      <option value="jordan">الأردن</option>
-      <option value="tunisia">تونس</option>
-      <option value="algeria">الجزائر</option>
-      <option value="morocco">المغرب</option>
-     </select>
-     <select id="asr" aria-label="حساب العصر">
-      <option value="1">العصر: الجمهور</option>
-      <option value="2">العصر: الحنفي</option>
-     </select></div></details>
+    <details class="calc"><summary data-t="calc">طريقة الحساب</summary><div class="loc" style="margin-top:8px">
+     <select id="method" data-ta="calc"></select>
+     <select id="asr" data-ta="asrL"></select>
+    </div></details>
     <div class="custom" id="customBox">
-     <input id="lat" inputmode="decimal" placeholder="خط العرض" aria-label="خط العرض">
-     <input id="lng" inputmode="decimal" placeholder="خط الطول" aria-label="خط الطول">
+     <input id="lat" inputmode="decimal" data-tp="lat" data-ta="lat">
+     <input id="lng" inputmode="decimal" data-tp="lng" data-ta="lng">
     </div>
     <div class="next" aria-live="polite">
-     <div class="lab" id="nextLab">الصلاة القادمة</div>
+     <div class="lab" id="nextLab"></div>
      <div class="nm" id="nextName">—</div>
-     <div class="cd" id="countdown">--:--:--</div>
+     <div class="cd" id="countdown"></div>
     </div>
    </div>
    <div class="art" aria-hidden="true">
@@ -265,14 +267,14 @@ footer a{color:inherit}
  <section class="sec wrap">
   <div class="grid">
    <div class="card">
-    <h3>اتجاه القبلة</h3>
+    <h3 data-t="qibla">اتجاه القبلة</h3>
     <div class="qibla" style="margin-top:10px">
      <svg viewBox="0 0 120 120" aria-hidden="true">
       <circle cx="60" cy="60" r="56" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
-      <text x="60" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mute)">ش</text>
-      <text x="60" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mute)">ج</text>
-      <text x="108" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mute)">ق</text>
-      <text x="12" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mute)">غ</text>
+      <text x="60" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mute)" id="cN">ش</text>
+      <text x="60" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mute)" id="cS">ج</text>
+      <text x="108" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mute)" id="cE">ق</text>
+      <text x="12" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mute)" id="cW">غ</text>
       <g id="needle"><path d="M60 22l8 38h-16z" fill="#d4a64a"/><path d="M60 98l-8-38h16z" fill="var(--mute)" opacity=".5"/><rect x="54" y="14" width="12" height="11" rx="1.5" fill="#14261e"/><rect x="54" y="17" width="12" height="2" fill="#d4a64a"/></g>
       <circle cx="60" cy="60" r="5" fill="var(--ink)"/>
      </svg>
@@ -283,351 +285,518 @@ footer a{color:inherit}
     </div>
    </div>
    <div class="card">
-    <h3>حديث اليوم</h3>
-    <p class="hadith" id="hDay"></p>
-    <div class="row" style="justify-content:space-between"><span class="src" id="hSrc"></span><button class="btn" id="hCopy">نسخ</button></div>
+    <h3 data-t="hadithDay">حديث اليوم</h3>
+    <p class="hadith" id="hDay" dir="rtl" lang="ar"></p>
+    <p class="tr" id="hDayE"></p>
+    <div class="row" style="justify-content:space-between"><span class="src" id="hSrc"></span><button class="btn" id="hCopy" data-t="copy">نسخ</button></div>
    </div>
    <div class="card ad">
-    <h3>تنبيه الأذان</h3>
-    <p class="sub" id="adStatus">فعّل التنبيه عشان يجيلك إشعار وصوت وقت كل صلاة.</p>
-    <div class="row" style="margin-top:8px"><button class="btn pri" id="adOn">فعّل التنبيه</button><button class="btn" id="adTest">جرّب الصوت</button></div>
-    <div class="pills" id="adPr" role="group" aria-label="الصلوات"></div>
-    <label for="adPre">نبهني قبل الأذان كمان
-     <select id="adPre"><option value="0">لا</option><option value="5">بـ٥ دقايق</option><option value="10">بـ١٠ دقايق</option><option value="15">بـ١٥ دقيقة</option><option value="20">بـ٢٠ دقيقة</option></select>
+    <h3 data-t="adTitle">تنبيه الأذان</h3>
+    <p class="sub" id="adStatus"></p>
+    <div class="row" style="margin-top:8px"><button class="btn pri" id="adOn"></button><button class="btn" id="adTest" data-t="adTest">جرّب الصوت</button></div>
+    <div class="pills" id="adPr" role="group" data-ta="prayers"></div>
+    <label for="adPre"><span data-t="adPreL">نبهني قبل الأذان كمان</span>
+     <select id="adPre"></select>
     </label>
    </div>
    <div class="card">
-    <h3>وردك اليوم</h3>
-    <p class="sub" id="lastRead">لسه مافيش علامة قراءة. افتح أي سورة واضغط على آية عشان تحفظ مكانك.</p>
+    <h3 data-t="wird">وردك اليوم</h3>
+    <p class="sub" id="lastRead"></p>
     <div class="row" style="margin-top:10px">
-     <button class="btn pri" id="goLast">كمّل القراءة</button>
-     <a class="btn" href="#adhkar" id="goAdhkar">أذكار <span id="dkWhen">الصباح</span></a>
-     <a class="btn" href="#adhkar" id="goTsb">السبحة</a>
-     <button class="btn gold install" id="installBtn">ثبّت التطبيق على موبايلك</button>
+     <button class="btn pri" id="goLast"></button>
+     <a class="btn" href="#adhkar" id="goAdhkar"></a>
+     <a class="btn" href="#adhkar" id="goTsb" data-t="tsb">السبحة</a>
+     <button class="btn gold install" id="installBtn" data-t="install">ثبّت التطبيق على موبايلك</button>
     </div>
    </div>
   </div>
  </section>
 </main>
 
-<!-- ============ القرآن ============ -->
+<!-- ============ القرآن / Quran ============ -->
 <main id="v-quran" class="view">
- <div class="band"><div class="wrap"><h2>القرآن الكريم</h2><p class="sub">١١٤ سورة · ٦٢٣٦ آية · اضغط على أي آية عشان تحفظ مكان قراءتك</p></div></div>
+ <div class="band"><div class="wrap"><h2 data-t="quranTitle">القرآن الكريم</h2><p class="sub" data-t="quranSub"></p></div></div>
  <section class="sec wrap" id="qList">
-  <div class="row" style="justify-content:space-between;margin-bottom:12px" id="offRow" hidden><span class="sub" id="offTxt">حمّل المصحف كله مرة واحدة عشان تقرأ من غير نت.</span><button class="btn gold" id="offBtn">حفظ المصحف بدون نت</button></div>
-  <input class="search" id="qSearch" type="search" placeholder="ابحث باسم السورة أو رقمها" aria-label="ابحث عن سورة">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px" id="offRow" hidden><span class="sub" id="offTxt"></span><button class="btn gold" id="offBtn"></button></div>
+  <input class="search" id="qSearch" type="search" data-tp="search" data-ta="search">
   <div class="slist" id="slist"></div>
  </section>
  <section class="sec wrap" id="qRead" hidden>
   <div class="row" style="justify-content:space-between">
-   <button class="btn" id="qBack">→ كل السور</button>
-   <div class="row"><button class="btn" id="fMinus" aria-label="تصغير الخط">أ−</button><button class="btn" id="fPlus" aria-label="تكبير الخط">أ+</button></div>
+   <button class="btn" id="qBack" data-t="back"></button>
+   <div class="row"><button class="btn" id="fMinus" data-ta="smaller">أ−</button><button class="btn" id="fPlus" data-ta="bigger">أ+</button></div>
   </div>
   <div class="reader">
    <div class="rhead"><h3 id="rName"></h3><div class="sub" id="rMeta"></div>
-    <div class="player"><select id="reciter" aria-label="القارئ"></select><button class="btn pri" id="playBtn">▶ استمع للسورة</button></div></div>
-   <div class="basm" id="rBasm">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="player"><select id="reciter" data-ta="reciter"></select><button class="btn pri" id="playBtn"></button></div></div>
+   <div class="basm" id="rBasm" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
    <div class="ayat" id="rAyat"></div>
   </div>
   <div class="rbar">
-   <button class="btn" id="qPrev">→ السورة السابقة</button>
-   <button class="btn" id="qNext">السورة التالية ←</button>
+   <button class="btn" id="qPrev" data-t="prev"></button>
+   <button class="btn" id="qNext" data-t="next"></button>
   </div>
-  <p class="note">نص المصحف بالرسم العثماني من مشروع quran-json (موسوعة القرآن الكريم) ويتحمّل من الإنترنت.</p>
+  <p class="note" data-t="quranNote"></p>
  </section>
 </main>
 
-<!-- ============ الأذكار والسبحة ============ -->
+<!-- ============ الأذكار / Adhkar ============ -->
 <main id="v-adhkar" class="view">
- <div class="band"><div class="wrap"><h2>الأذكار والسبحة</h2><p class="sub">اضغط على الذكر كل ما تقوله، والعدّاد بينقص لوحده</p></div></div>
+ <div class="band"><div class="wrap"><h2 data-t="adhkarTitle"></h2><p class="sub" data-t="adhkarSub"></p></div></div>
  <section class="sec wrap">
   <div class="card">
    <div class="tsb">
-    <div><button class="bead" id="bead" aria-label="سبّح"><span><b id="tCount">٠</b><small id="tOf">من ٣٣</small></span></button></div>
+    <div><button class="bead" id="bead" data-ta="count"><span><b id="tCount">0</b><small id="tOf"></small></span></button></div>
     <div class="side">
-     <div class="zk" id="tZk">سبحان الله</div>
+     <div class="zk" id="tZk" dir="rtl" lang="ar"></div>
+     <p class="tr" id="tZkE"></p>
      <div class="prog"><i id="tBar"></i></div>
-     <p class="sub" id="tTotal">إجمالي تسبيحك: ٠</p>
+     <p class="sub" id="tTotal"></p>
      <div class="row">
-      <select id="tSel" aria-label="الذكر"></select>
-      <select id="tTarget" aria-label="العدد">
-       <option value="33">٣٣ مرة</option><option value="100">١٠٠ مرة</option><option value="1000">١٠٠٠ مرة</option><option value="0">بدون حد</option>
-      </select>
-      <button class="btn" id="tReset">تصفير</button>
+      <select id="tSel" data-ta="dhikr"></select>
+      <select id="tTarget" data-ta="target"></select>
+      <button class="btn" id="tReset" data-t="reset"></button>
      </div>
     </div>
    </div>
   </div>
-  <div class="seg" id="dkSeg" role="group" aria-label="نوع الأذكار"></div>
-  <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="sub" id="dkProg"></span><button class="btn" id="dkReset">ابدأ من الأول</button></div>
+  <div class="seg" id="dkSeg" role="group"></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="sub" id="dkProg"></span><button class="btn" id="dkReset" data-t="dkReset"></button></div>
   <div class="dk" id="dkList"></div>
  </section>
 </main>
 
-<!-- ============ الأدعية والأحاديث ============ -->
+<!-- ============ الأدعية / Duas ============ -->
 <main id="v-duas" class="view">
- <div class="band"><div class="wrap"><h2>الأدعية والأحاديث</h2><p class="sub">من القرآن الكريم والسنة الصحيحة، مع المصدر</p></div></div>
+ <div class="band"><div class="wrap"><h2 data-t="duasTitle"></h2><p class="sub" data-t="duasSub"></p></div></div>
  <section class="sec wrap">
-  <div class="seg" id="duSeg" role="group" aria-label="القسم">
-   <button aria-pressed="true" data-k="quran">أدعية قرآنية</button>
-   <button aria-pressed="false" data-k="sunnah">أدعية نبوية</button>
-   <button aria-pressed="false" data-k="hadith">أحاديث</button>
+  <div class="seg" id="duSeg" role="group">
+   <button aria-pressed="true" data-k="quran" data-t="segQ"></button>
+   <button aria-pressed="false" data-k="sunnah" data-t="segS"></button>
+   <button aria-pressed="false" data-k="hadith" data-t="segH"></button>
   </div>
   <div class="grid" id="duList"></div>
  </section>
 </main>
 
-<!-- ============ قصص الأنبياء ============ -->
+<!-- ============ القصص / Stories ============ -->
 <main id="v-prophets" class="view">
- <div class="band"><div class="wrap"><h2>قصص الأنبياء</h2><p class="sub">ملخص كل قصة والعبرة منها، واضغط على السورة عشان تقرأ القصة في المصحف</p></div></div>
+ <div class="band"><div class="wrap"><h2 data-t="prTitle"></h2><p class="sub" data-t="prSub"></p></div></div>
  <section class="sec wrap"><div class="dk" id="prList"></div></section>
 </main>
 
-<footer>معًا في الجنة · التلاوات من mp3quran.net و islamic.network · المواقيت محسوبة فلكيًا وممكن تختلف دقيقة أو اتنين عن تقويم بلدك الرسمي</footer>
+<footer><span data-t="footer"></span> · <a href="privacy.html" data-t="privacy"></a></footer>
 
-<nav class="tab" aria-label="الأقسام"><div class="wrap">
- <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11a8 8 0 0 1 16 0v10z"/><path d="M12 3V1"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>المواقيت</a>
- <a href="#quran" data-v="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2-8-2v15c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2z"/><path d="M12 6v15"/></svg>القرآن</a>
- <a href="#adhkar" data-v="adhkar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="6" cy="8" r="2"/><circle cx="6" cy="15" r="2"/><circle cx="12" cy="19" r="2.5"/></svg>الأذكار</a>
- <a href="#duas" data-v="duas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a2 2 0 0 1 4 0v6"/><path d="M16 13V5a2 2 0 0 0-4 0"/><path d="M6 11c-1 2-1 5 1 7s4 3 5 3 3-1 5-3 2-5 1-7"/></svg>الأدعية</a>
- <a href="#prophets" data-v="prophets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg>القصص</a>
+<nav class="tab"><div class="wrap">
+ <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11a8 8 0 0 1 16 0v10z"/><path d="M12 3V1"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg><span data-t="navHome"></span></a>
+ <a href="#quran" data-v="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2-8-2v15c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2z"/><path d="M12 6v15"/></svg><span data-t="navQuran"></span></a>
+ <a href="#adhkar" data-v="adhkar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="6" cy="8" r="2"/><circle cx="6" cy="15" r="2"/><circle cx="12" cy="19" r="2.5"/></svg><span data-t="navAdhkar"></span></a>
+ <a href="#duas" data-v="duas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a2 2 0 0 1 4 0v6"/><path d="M16 13V5a2 2 0 0 0-4 0"/><path d="M6 11c-1 2-1 5 1 7s4 3 5 3 3-1 5-3 2-5 1-7"/></svg><span data-t="navDuas"></span></a>
+ <a href="#prophets" data-v="prophets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg><span data-t="navPr"></span></a>
 </div></nav>
 
 <div class="mini" id="mini" hidden><div class="wrap">
- <button id="mPlay" aria-label="تشغيل أو إيقاف مؤقت">❚❚</button>
- <div><b id="mName"></b><small id="mInfo"></small><input type="range" id="mSeek" min="0" max="1000" value="0" aria-label="مكان التشغيل"></div>
- <button class="x" id="mClose" aria-label="قفل المشغل">✕</button>
+ <button id="mPlay" data-ta="playPause">❚❚</button>
+ <div><b id="mName"></b><small id="mInfo"></small><input type="range" id="mSeek" min="0" max="1000" value="0" data-ta="seek"></div>
+ <button class="x" id="mClose" data-ta="closePlayer">✕</button>
 </div></div>
-<div class="alarm" id="alarm" hidden role="alert"><b id="alTxt"></b><button class="btn" id="alStop">إيقاف</button></div>
+<div class="alarm" id="alarm" hidden role="alert"><b id="alTxt"></b><button class="btn" id="alStop" data-t="stop"></button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-/* ---------- بيانات ---------- */
-const SURAHS = [["الفاتحة",7,1],["البقرة",286,0],["آل عمران",200,0],["النساء",176,0],["المائدة",120,0],["الأنعام",165,1],["الأعراف",206,1],["الأنفال",75,0],["التوبة",129,0],["يونس",109,1],["هود",123,1],["يوسف",111,1],["الرعد",43,0],["ابراهيم",52,1],["الحجر",99,1],["النحل",128,1],["الإسراء",111,1],["الكهف",110,1],["مريم",98,1],["طه",135,1],["الأنبياء",112,1],["الحج",78,0],["المؤمنون",118,1],["النور",64,0],["الفرقان",77,1],["الشعراء",227,1],["النمل",93,1],["القصص",88,1],["العنكبوت",69,1],["الروم",60,1],["لقمان",34,1],["السجدة",30,1],["الأحزاب",73,0],["سبإ",54,1],["فاطر",45,1],["يس",83,1],["الصافات",182,1],["ص",88,1],["الزمر",75,1],["غافر",85,1],["فصلت",54,1],["الشورى",53,1],["الزخرف",89,1],["الدخان",59,1],["الجاثية",37,1],["الأحقاف",35,1],["محمد",38,0],["الفتح",29,0],["الحجرات",18,0],["ق",45,1],["الذاريات",60,1],["الطور",49,1],["النجم",62,1],["القمر",55,1],["الرحمن",78,0],["الواقعة",96,1],["الحديد",29,0],["المجادلة",22,0],["الحشر",24,0],["الممتحنة",13,0],["الصف",14,0],["الجمعة",11,0],["المنافقون",11,0],["التغابن",18,0],["الطلاق",12,0],["التحريم",12,0],["الملك",30,1],["القلم",52,1],["الحاقة",52,1],["المعارج",44,1],["نوح",28,1],["الجن",28,1],["المزمل",20,1],["المدثر",56,1],["القيامة",40,1],["الانسان",31,0],["المرسلات",50,1],["النبإ",40,1],["النازعات",46,1],["عبس",42,1],["التكوير",29,1],["الإنفطار",19,1],["المطففين",36,1],["الإنشقاق",25,1],["البروج",22,1],["الطارق",17,1],["الأعلى",19,1],["الغاشية",26,1],["الفجر",30,1],["البلد",20,1],["الشمس",15,1],["الليل",21,1],["الضحى",11,1],["الشرح",8,1],["التين",8,1],["العلق",19,1],["القدر",5,1],["البينة",8,0],["الزلزلة",8,0],["العاديات",11,1],["القارعة",11,1],["التكاثر",8,1],["العصر",3,1],["الهمزة",9,1],["الفيل",5,1],["قريش",4,1],["الماعون",7,1],["الكوثر",3,1],["الكافرون",6,1],["النصر",3,0],["المسد",5,1],["الإخلاص",4,1],["الفلق",5,1],["الناس",6,1]];
+/* ================= النصوص / Strings ================= */
+const T = {
+ ar:{brand:"معًا في الجنة",country:"الدولة",city:"المدينة",calc:"طريقة الحساب",asrL:"حساب العصر",lat:"خط العرض",lng:"خط الطول",
+  nextIn:"الصلاة القادمة في {c}",enterCoords:"اكتب الإحداثيات",left:"باقي على الأذان",qibla:"اتجاه القبلة",
+  qiblaTxt:"من الشمال في اتجاه عقارب الساعة. المسافة لمكة حوالي {d} كم. وجّه أعلى الموبايل للشمال باستخدام البوصلة.",compass:["ش","ج","ق","غ"],
+  hadithDay:"حديث اليوم",copy:"نسخ",copied:"اتنسخ ✓",noCopy:"النسخ مش متاح هنا",
+  adTitle:"تنبيه الأذان",adTest:"جرّب الصوت",adPreL:"نبهني قبل الأذان كمان",prayers:"الصلوات",
+  adEnable:"فعّل التنبيه",adDisable:"إيقاف التنبيه",adOffTxt:"فعّل التنبيه عشان يجيلك إشعار وصوت وقت كل صلاة.",
+  adGranted:"التنبيه شغّال ✓ هيجيلك إشعار وصوت وقت الصلوات المختارة طول ما الأبلكيشن مفتوح أو شغّال في الخلفية.",
+  adNoPerm:"التنبيه شغّال جوه الأبلكيشن بس، لأن الإشعارات مش مسموحة. ثبّت التطبيق واسمح بالإشعارات من إعدادات الموبايل.",
+  preNo:"لا",pre:"بـ{n} دقايق",adOnToast:"التنبيه اتفعّل ✓",
+  wird:"وردك اليوم",noBm:"لسه مافيش علامة قراءة. افتح أي سورة واضغط على آية عشان تحفظ مكانك.",cont:"كمّل القراءة",openQ:"افتح المصحف",
+  lastRead:"آخر قراءة: سورة {s}، الآية {v}",dkBtn:"أذكار {x}",tsb:"السبحة",install:"ثبّت التطبيق على موبايلك",installed:"اتثبّت التطبيق ✓",
+  quranTitle:"القرآن الكريم",quranSub:"١١٤ سورة · ٦٢٣٦ آية · اضغط على أي آية عشان تحفظ مكان قراءتك",
+  offTxt:"حمّل المصحف كله مرة واحدة عشان تقرأ من غير نت.",offBtn:"حفظ المصحف بدون نت",offDone:"المصحف كله محفوظ على جهازك ✓",
+  offSaving:"جاري الحفظ {n} / ١١٤",offPart:"اتحفظ {n} سورة. اتأكد من النت وكمّل.",offMore:"كمّل الحفظ",
+  search:"ابحث باسم السورة أو رقمها",noSurah:"مافيش سورة بالاسم ده.",back:"→ كل السور",smaller:"تصغير الخط",bigger:"تكبير الخط",
+  reciter:"القارئ",listen:"▶ استمع للسورة",pause:"❚❚ إيقاف مؤقت",prev:"→ السورة السابقة",next:"السورة التالية ←",
+  quranNote:"نص المصحف بالرسم العثماني من مشروع quran-json (موسوعة القرآن الكريم) ويتحمّل من الإنترنت.",
+  surah:"سورة {n}",meccan:"مكية",medinan:"مدنية",verses:"{n} آية",order:"ترتيبها {n}",loading:"جاري تحميل السورة…",
+  loadFail:"مقدرناش نحمّل نص السورة دلوقتي. اتأكد إن النت شغال وجرّب تاني.",retry:"حاول تاني",readOn:"اقرأها على quran.com",saved:"اتحفظ مكانك: الآية {v}",
+  adhkarTitle:"الأذكار والسبحة",adhkarSub:"اضغط على الذكر كل ما تقوله، والعدّاد بينقص لوحده",count:"سبّح",dhikr:"الذكر",target:"العدد",
+  of:"من {n}",noLimit:"بدون حد",total:"إجمالي تسبيحك: {n}",times:"{n} مرة",reset:"تصفير",accepted:"تقبّل الله ✓",
+  dk:{morning:"الصباح",evening:"المساء",prayer:"بعد الصلاة",sleep:"النوم"},dkSeg:"أذكار {x}",dkProg:"خلّصت {d} من {n}",dkReset:"ابدأ من الأول",
+  readQ:"اقرأها من المصحف",done:"تم ✓",remaining:"باقي {n}",
+  duasTitle:"الأدعية والأحاديث",duasSub:"من القرآن الكريم والسنة الصحيحة، مع المصدر",segQ:"أدعية قرآنية",segS:"أدعية نبوية",segH:"أحاديث",inQ:"في المصحف",
+  prTitle:"قصص الأنبياء",prSub:"ملخص كل قصة والعبرة منها، واضغط على السورة عشان تقرأ القصة في المصحف",lesson:"العبرة: ",pbuh:"عليه السلام",pbut:"عليهما السلام",
+  footer:"معًا في الجنة · التلاوات من mp3quran.net و islamic.network · المواقيت محسوبة فلكيًا وممكن تختلف دقيقة أو اتنين عن تقويم بلدك الرسمي",privacy:"سياسة الخصوصية",
+  navHome:"المواقيت",navQuran:"القرآن",navAdhkar:"الأذكار",navDuas:"الأدعية",navPr:"القصص",
+  playPause:"تشغيل أو إيقاف مؤقت",seek:"مكان التشغيل",closePlayer:"قفل المشغل",stop:"إيقاف",
+  alNow:"حان الآن موعد أذان {p}",alPre:"باقي {m} دقايق على أذان {p}",byTime:"حسب توقيت {c}",
+  aLoading:"جاري التحميل…",aFail:"مقدرناش نشغّل التلاوة هنا. اتأكد من النت أو جرّب قارئ تاني.",yourLoc:"موقعك",am:"ص",pm:"م",
+  p:{fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"},
+  m:{egypt:"الهيئة المصرية للمساحة",umm:"أم القرى",mwl:"رابطة العالم الإسلامي",kuwait:"الكويت",gulf:"الإمارات والخليج",qatar:"قطر",jordan:"الأردن",tunisia:"تونس",algeria:"الجزائر",morocco:"المغرب"},
+  asr:["العصر: الجمهور","العصر: الحنفي"],other:"موقع آخر (إحداثيات)"},
+ en:{brand:"Together in Jannah",country:"Country",city:"City",calc:"Calculation method",asrL:"Asr calculation",lat:"Latitude",lng:"Longitude",
+  nextIn:"Next prayer in {c}",enterCoords:"Enter coordinates",left:"Time until adhan",qibla:"Qibla direction",
+  qiblaTxt:"Clockwise from north. Makkah is about {d} km away. Point the top of your phone north using a compass.",compass:["N","S","E","W"],
+  hadithDay:"Hadith of the day",copy:"Copy",copied:"Copied ✓",noCopy:"Copying isn't available here",
+  adTitle:"Adhan alerts",adTest:"Test sound",adPreL:"Also alert me before the adhan",prayers:"Prayers",
+  adEnable:"Turn on alerts",adDisable:"Turn off alerts",adOffTxt:"Turn on alerts to get a notification and a sound at each prayer time.",
+  adGranted:"Alerts are on ✓ You'll get a notification and a sound for the selected prayers while the app is open or running in the background.",
+  adNoPerm:"Alerts only work inside the app because notifications aren't allowed. Install the app and allow notifications in your phone settings.",
+  preNo:"No",pre:"{n} minutes before",adOnToast:"Alerts on ✓",
+  wird:"Today's reading",noBm:"No bookmark yet. Open any surah and tap a verse to save your place.",cont:"Continue reading",openQ:"Open the Quran",
+  lastRead:"Last read: {s}, verse {v}",dkBtn:"{x} adhkar",tsb:"Tasbeeh",install:"Install the app",installed:"App installed ✓",
+  quranTitle:"The Holy Quran",quranSub:"114 surahs · 6,236 verses · Tap any verse to save your place",
+  offTxt:"Download the whole Quran once to read without internet.",offBtn:"Save Quran offline",offDone:"The whole Quran is saved on your device ✓",
+  offSaving:"Saving {n} / 114",offPart:"{n} surahs saved. Check your connection and continue.",offMore:"Continue saving",
+  search:"Search by surah name or number",noSurah:"No surah matches that.",back:"← All surahs",smaller:"Smaller text",bigger:"Larger text",
+  reciter:"Reciter",listen:"▶ Listen",pause:"❚❚ Pause",prev:"← Previous surah",next:"Next surah →",
+  quranNote:"Uthmani text from the quran-json project (Noble Quran Encyclopedia). English translation: Saheeh International. Loaded from the internet.",
+  surah:"{n}",meccan:"Meccan",medinan:"Medinan",verses:"{n} verses",order:"Surah {n}",loading:"Loading surah…",
+  loadFail:"Couldn't load the surah text. Check your connection and try again.",retry:"Try again",readOn:"Read on quran.com",saved:"Place saved: verse {v}",
+  adhkarTitle:"Adhkar & Tasbeeh",adhkarSub:"Tap a dhikr each time you say it and the counter goes down",count:"Count",dhikr:"Dhikr",target:"Target",
+  of:"of {n}",noLimit:"No limit",total:"Your total: {n}",times:"{n} times",reset:"Reset",accepted:"May Allah accept ✓",
+  dk:{morning:"Morning",evening:"Evening",prayer:"After prayer",sleep:"Before sleep"},dkSeg:"{x}",dkProg:"{d} of {n} done",dkReset:"Start over",
+  readQ:"Read in the Quran",done:"Done ✓",remaining:"{n} left",
+  duasTitle:"Duas & Hadith",duasSub:"From the Quran and the authentic Sunnah, with sources",segQ:"Quranic duas",segS:"Prophetic duas",segH:"Hadith",inQ:"In the Quran",
+  prTitle:"Stories of the Prophets",prSub:"A summary of each story and its lesson. Tap a surah to read the story in the Quran.",lesson:"Lesson: ",pbuh:"peace be upon him",pbut:"peace be upon them",
+  footer:"Together in Jannah · Recitations from mp3quran.net and islamic.network · Prayer times are calculated astronomically and may differ by a minute or two from your official calendar",privacy:"Privacy policy",
+  navHome:"Prayer",navQuran:"Quran",navAdhkar:"Adhkar",navDuas:"Duas",navPr:"Stories",
+  playPause:"Play or pause",seek:"Playback position",closePlayer:"Close player",stop:"Stop",
+  alNow:"It's time for {p}",alPre:"{m} minutes until {p}",byTime:"Times for {c}",
+  aLoading:"Loading…",aFail:"Couldn't play the recitation here. Check your connection or try another reciter.",yourLoc:"Your location",am:"AM",pm:"PM",
+  p:{fajr:"Fajr",sunrise:"Sunrise",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"},
+  m:{egypt:"Egyptian General Authority of Survey",umm:"Umm al-Qura (Makkah)",mwl:"Muslim World League",kuwait:"Kuwait",gulf:"UAE & Gulf",qatar:"Qatar",jordan:"Jordan",tunisia:"Tunisia",algeria:"Algeria",morocco:"Morocco"},
+  asr:["Asr: Standard (Shafi'i, Maliki, Hanbali)","Asr: Hanafi"],other:"Other location (coordinates)"}
+};
 
+/* ================= البيانات / Data ================= */
+/* [عربي، عدد الآيات، مكية، الاسم بالإنجليزي، المعنى] */
+const SURAHS = [["الفاتحة",7,1,"Al-Fatihah","The Opener"],["البقرة",286,0,"Al-Baqarah","The Cow"],["آل عمران",200,0,"Ali 'Imran","Family of Imran"],["النساء",176,0,"An-Nisa","The Women"],["المائدة",120,0,"Al-Ma'idah","The Table Spread"],["الأنعام",165,1,"Al-An'am","The Cattle"],["الأعراف",206,1,"Al-A'raf","The Heights"],["الأنفال",75,0,"Al-Anfal","The Spoils of War"],["التوبة",129,0,"At-Tawbah","The Repentance"],["يونس",109,1,"Yunus","Jonah"],["هود",123,1,"Hud","Hud"],["يوسف",111,1,"Yusuf","Joseph"],["الرعد",43,0,"Ar-Ra'd","The Thunder"],["ابراهيم",52,1,"Ibrahim","Abraham"],["الحجر",99,1,"Al-Hijr","The Rocky Tract"],["النحل",128,1,"An-Nahl","The Bee"],["الإسراء",111,1,"Al-Isra","The Night Journey"],["الكهف",110,1,"Al-Kahf","The Cave"],["مريم",98,1,"Maryam","Mary"],["طه",135,1,"Taha","Ta-Ha"],["الأنبياء",112,1,"Al-Anbya","The Prophets"],["الحج",78,0,"Al-Hajj","The Pilgrimage"],["المؤمنون",118,1,"Al-Mu'minun","The Believers"],["النور",64,0,"An-Nur","The Light"],["الفرقان",77,1,"Al-Furqan","The Criterion"],["الشعراء",227,1,"Ash-Shu'ara","The Poets"],["النمل",93,1,"An-Naml","The Ant"],["القصص",88,1,"Al-Qasas","The Stories"],["العنكبوت",69,1,"Al-'Ankabut","The Spider"],["الروم",60,1,"Ar-Rum","The Romans"],["لقمان",34,1,"Luqman","Luqman"],["السجدة",30,1,"As-Sajdah","The Prostration"],["الأحزاب",73,0,"Al-Ahzab","The Combined Forces"],["سبإ",54,1,"Saba","Sheba"],["فاطر",45,1,"Fatir","Originator"],["يس",83,1,"Ya-Sin","Ya Sin"],["الصافات",182,1,"As-Saffat","Those who set the Ranks"],["ص",88,1,"Sad","The Letter \"Saad\""],["الزمر",75,1,"Az-Zumar","The Troops"],["غافر",85,1,"Ghafir","The Forgiver"],["فصلت",54,1,"Fussilat","Explained in Detail"],["الشورى",53,1,"Ash-Shuraa","The Consultation"],["الزخرف",89,1,"Az-Zukhruf","The Ornaments of Gold"],["الدخان",59,1,"Ad-Dukhan","The Smoke"],["الجاثية",37,1,"Al-Jathiyah","The Crouching"],["الأحقاف",35,1,"Al-Ahqaf","The Wind-Curved Sandhills"],["محمد",38,0,"Muhammad","Muhammad"],["الفتح",29,0,"Al-Fath","The Victory"],["الحجرات",18,0,"Al-Hujurat","The Rooms"],["ق",45,1,"Qaf","The Letter \"Qaf\""],["الذاريات",60,1,"Adh-Dhariyat","The Winnowing Winds"],["الطور",49,1,"At-Tur","The Mount"],["النجم",62,1,"An-Najm","The Star"],["القمر",55,1,"Al-Qamar","The Moon"],["الرحمن",78,0,"Ar-Rahman","The Beneficent"],["الواقعة",96,1,"Al-Waqi'ah","The Inevitable"],["الحديد",29,0,"Al-Hadid","The Iron"],["المجادلة",22,0,"Al-Mujadila","The Pleading Woman"],["الحشر",24,0,"Al-Hashr","The Exile"],["الممتحنة",13,0,"Al-Mumtahanah","She that is to be examined"],["الصف",14,0,"As-Saf","The Ranks"],["الجمعة",11,0,"Al-Jumu'ah","The Congregation, Friday"],["المنافقون",11,0,"Al-Munafiqun","The Hypocrites"],["التغابن",18,0,"At-Taghabun","The Mutual Disillusion"],["الطلاق",12,0,"At-Talaq","The Divorce"],["التحريم",12,0,"At-Tahrim","The Prohibition"],["الملك",30,1,"Al-Mulk","The Sovereignty"],["القلم",52,1,"Al-Qalam","The Pen"],["الحاقة",52,1,"Al-Haqqah","The Reality"],["المعارج",44,1,"Al-Ma'arij","The Ascending Stairways"],["نوح",28,1,"Nuh","Noah"],["الجن",28,1,"Al-Jinn","The Jinn"],["المزمل",20,1,"Al-Muzzammil","The Enshrouded One"],["المدثر",56,1,"Al-Muddaththir","The Cloaked One"],["القيامة",40,1,"Al-Qiyamah","The Resurrection"],["الانسان",31,0,"Al-Insan","The Man"],["المرسلات",50,1,"Al-Mursalat","The Emissaries"],["النبإ",40,1,"An-Naba","The Tidings"],["النازعات",46,1,"An-Nazi'at","Those who drag forth"],["عبس",42,1,"'Abasa","He Frowned"],["التكوير",29,1,"At-Takwir","The Overthrowing"],["الإنفطار",19,1,"Al-Infitar","The Cleaving"],["المطففين",36,1,"Al-Mutaffifin","The Defrauding"],["الإنشقاق",25,1,"Al-Inshiqaq","The Sundering"],["البروج",22,1,"Al-Buruj","The Mansions of the Stars"],["الطارق",17,1,"At-Tariq","The Nightcommer"],["الأعلى",19,1,"Al-A'la","The Most High"],["الغاشية",26,1,"Al-Ghashiyah","The Overwhelming"],["الفجر",30,1,"Al-Fajr","The Dawn"],["البلد",20,1,"Al-Balad","The City"],["الشمس",15,1,"Ash-Shams","The Sun"],["الليل",21,1,"Al-Layl","The Night"],["الضحى",11,1,"Ad-Duhaa","The Morning Hours"],["الشرح",8,1,"Ash-Sharh","The Relief"],["التين",8,1,"At-Tin","The Fig"],["العلق",19,1,"Al-'Alaq","The Clot"],["القدر",5,1,"Al-Qadr","The Power"],["البينة",8,0,"Al-Bayyinah","The Clear Proof"],["الزلزلة",8,0,"Az-Zalzalah","The Earthquake"],["العاديات",11,1,"Al-'Adiyat","The Courser"],["القارعة",11,1,"Al-Qari'ah","The Calamity"],["التكاثر",8,1,"At-Takathur","The Rivalry in world increase"],["العصر",3,1,"Al-'Asr","The Declining Day"],["الهمزة",9,1,"Al-Humazah","The Traducer"],["الفيل",5,1,"Al-Fil","The Elephant"],["قريش",4,1,"Quraysh","Quraysh"],["الماعون",7,1,"Al-Ma'un","The Small kindnesses"],["الكوثر",3,1,"Al-Kawthar","The Abundance"],["الكافرون",6,1,"Al-Kafirun","The Disbelievers"],["النصر",3,0,"An-Nasr","The Divine Support"],["المسد",5,1,"Al-Masad","The Palm Fiber"],["الإخلاص",4,1,"Al-Ikhlas","The Sincerity"],["الفلق",5,1,"Al-Falaq","The Daybreak"],["الناس",6,1,"An-Nas","Mankind"]];
+
+/* [عربي، English، المنطقة الزمنية، طريقة الحساب، [[عربي، English، عرض، طول، منطقة اختيارية]]] */
 const COUNTRIES = [
- ["مصر","Africa/Cairo","egypt",[["القاهرة",30.0444,31.2357],["الجيزة",30.0131,31.2089],["الإسكندرية",31.2001,29.9187],["المنصورة",31.0409,31.3785],["طنطا",30.7865,31.0004],["الزقازيق",30.5877,31.5020],["بورسعيد",31.2653,32.3019],["السويس",29.9668,32.5498],["الإسماعيلية",30.5965,32.2715],["أسيوط",27.1809,31.1837],["سوهاج",26.5591,31.6957],["المنيا",28.1099,30.7503],["الأقصر",25.6872,32.6396],["أسوان",24.0889,32.8998],["الغردقة",27.2579,33.8116],["شرم الشيخ",27.9158,34.3300]]],
- ["السعودية","Asia/Riyadh","umm",[["مكة المكرمة",21.3891,39.8579],["المدينة المنورة",24.4672,39.6111],["الرياض",24.7136,46.6753],["جدة",21.4858,39.1925],["الدمام",26.4207,50.0888],["الطائف",21.2703,40.4158],["تبوك",28.3835,36.5662],["أبها",18.2164,42.5053],["بريدة",26.3260,43.9750]]],
- ["الإمارات","Asia/Dubai","gulf",[["دبي",25.2048,55.2708],["أبوظبي",24.4539,54.3773],["الشارقة",25.3463,55.4209],["العين",24.2075,55.7447],["رأس الخيمة",25.8007,55.9762]]],
- ["الكويت","Asia/Kuwait","kuwait",[["مدينة الكويت",29.3759,47.9774],["الجهراء",29.3375,47.6581]]],
- ["قطر","Asia/Qatar","qatar",[["الدوحة",25.2854,51.5310],["الوكرة",25.1659,51.5976]]],
- ["البحرين","Asia/Bahrain","gulf",[["المنامة",26.2285,50.5860],["المحرق",26.2572,50.6119]]],
- ["عُمان","Asia/Muscat","mwl",[["مسقط",23.5880,58.3829],["صلالة",17.0151,54.0924],["صحار",24.3460,56.7075],["نزوى",22.9333,57.5333]]],
- ["اليمن","Asia/Aden","mwl",[["صنعاء",15.3694,44.1910],["عدن",12.7855,45.0187],["تعز",13.5795,44.0209],["الحديدة",14.7978,42.9545],["المكلا",14.5425,49.1242]]],
- ["العراق","Asia/Baghdad","mwl",[["بغداد",33.3152,44.3661],["البصرة",30.5085,47.7804],["الموصل",36.3350,43.1189],["أربيل",36.1912,44.0092],["النجف",32.0259,44.3462],["كربلاء",32.6160,44.0249]]],
- ["سوريا","Asia/Damascus","mwl",[["دمشق",33.5138,36.2765],["حلب",36.2021,37.1343],["حمص",34.7324,36.7137],["حماة",35.1318,36.7578],["اللاذقية",35.5317,35.7901]]],
- ["لبنان","Asia/Beirut","mwl",[["بيروت",33.8938,35.5018],["طرابلس",34.4367,35.8497],["صيدا",33.5571,35.3729]]],
- ["الأردن","Asia/Amman","jordan",[["عمّان",31.9539,35.9106],["إربد",32.5556,35.8500],["الزرقاء",32.0728,36.0880],["العقبة",29.5267,35.0078]]],
- ["فلسطين","Asia/Hebron","mwl",[["القدس",31.7683,35.2137],["غزة",31.5017,34.4668,"Asia/Gaza"],["رام الله",31.9038,35.2034],["نابلس",32.2211,35.2544],["الخليل",31.5326,35.0998]]],
- ["السودان","Africa/Khartoum","egypt",[["الخرطوم",15.5007,32.5599],["أم درمان",15.6445,32.4777],["بورتسودان",19.6175,37.2164],["كسلا",15.4510,36.4000]]],
- ["ليبيا","Africa/Tripoli","egypt",[["طرابلس",32.8872,13.1913],["بنغازي",32.1167,20.0667],["مصراتة",32.3754,15.0925],["سبها",27.0377,14.4283]]],
- ["تونس","Africa/Tunis","tunisia",[["تونس العاصمة",36.8065,10.1815],["صفاقس",34.7406,10.7603],["سوسة",35.8256,10.6360],["القيروان",35.6781,10.0963]]],
- ["الجزائر","Africa/Algiers","algeria",[["الجزائر العاصمة",36.7538,3.0588],["وهران",35.6969,-0.6331],["قسنطينة",36.3650,6.6147],["عنابة",36.9000,7.7667],["تمنراست",22.7850,5.5228]]],
- ["المغرب","Africa/Casablanca","morocco",[["الرباط",34.0209,-6.8416],["الدار البيضاء",33.5731,-7.5898],["مراكش",31.6295,-7.9811],["فاس",34.0181,-5.0078],["طنجة",35.7595,-5.8340],["أكادير",30.4278,-9.5981]]],
- ["موريتانيا","Africa/Nouakchott","mwl",[["نواكشوط",18.0735,-15.9582],["نواذيبو",20.9310,-17.0347]]],
- ["الصومال","Africa/Mogadishu","mwl",[["مقديشو",2.0469,45.3182],["هرجيسا",9.5600,44.0650]]],
- ["جيبوتي","Africa/Djibouti","mwl",[["جيبوتي",11.5721,43.1456]]],
- ["جزر القمر","Indian/Comoro","mwl",[["موروني",-11.7172,43.2473]]],
- ["موقع آخر (إحداثيات)",null,"mwl",[]]
+ ["مصر","Egypt","Africa/Cairo","egypt",[["القاهرة","Cairo",30.0444,31.2357],["الجيزة","Giza",30.0131,31.2089],["الإسكندرية","Alexandria",31.2001,29.9187],["المنصورة","Mansoura",31.0409,31.3785],["طنطا","Tanta",30.7865,31.0004],["الزقازيق","Zagazig",30.5877,31.5020],["بورسعيد","Port Said",31.2653,32.3019],["السويس","Suez",29.9668,32.5498],["الإسماعيلية","Ismailia",30.5965,32.2715],["أسيوط","Asyut",27.1809,31.1837],["سوهاج","Sohag",26.5591,31.6957],["المنيا","Minya",28.1099,30.7503],["الأقصر","Luxor",25.6872,32.6396],["أسوان","Aswan",24.0889,32.8998],["الغردقة","Hurghada",27.2579,33.8116],["شرم الشيخ","Sharm El Sheikh",27.9158,34.3300]]],
+ ["السعودية","Saudi Arabia","Asia/Riyadh","umm",[["مكة المكرمة","Makkah",21.3891,39.8579],["المدينة المنورة","Madinah",24.4672,39.6111],["الرياض","Riyadh",24.7136,46.6753],["جدة","Jeddah",21.4858,39.1925],["الدمام","Dammam",26.4207,50.0888],["الطائف","Taif",21.2703,40.4158],["تبوك","Tabuk",28.3835,36.5662],["أبها","Abha",18.2164,42.5053],["بريدة","Buraidah",26.3260,43.9750]]],
+ ["الإمارات","UAE","Asia/Dubai","gulf",[["دبي","Dubai",25.2048,55.2708],["أبوظبي","Abu Dhabi",24.4539,54.3773],["الشارقة","Sharjah",25.3463,55.4209],["العين","Al Ain",24.2075,55.7447],["رأس الخيمة","Ras Al Khaimah",25.8007,55.9762]]],
+ ["الكويت","Kuwait","Asia/Kuwait","kuwait",[["مدينة الكويت","Kuwait City",29.3759,47.9774],["الجهراء","Al Jahra",29.3375,47.6581]]],
+ ["قطر","Qatar","Asia/Qatar","qatar",[["الدوحة","Doha",25.2854,51.5310],["الوكرة","Al Wakrah",25.1659,51.5976]]],
+ ["البحرين","Bahrain","Asia/Bahrain","gulf",[["المنامة","Manama",26.2285,50.5860],["المحرق","Muharraq",26.2572,50.6119]]],
+ ["عُمان","Oman","Asia/Muscat","mwl",[["مسقط","Muscat",23.5880,58.3829],["صلالة","Salalah",17.0151,54.0924],["صحار","Sohar",24.3460,56.7075],["نزوى","Nizwa",22.9333,57.5333]]],
+ ["اليمن","Yemen","Asia/Aden","mwl",[["صنعاء","Sanaa",15.3694,44.1910],["عدن","Aden",12.7855,45.0187],["تعز","Taiz",13.5795,44.0209],["الحديدة","Hodeidah",14.7978,42.9545],["المكلا","Mukalla",14.5425,49.1242]]],
+ ["العراق","Iraq","Asia/Baghdad","mwl",[["بغداد","Baghdad",33.3152,44.3661],["البصرة","Basra",30.5085,47.7804],["الموصل","Mosul",36.3350,43.1189],["أربيل","Erbil",36.1912,44.0092],["النجف","Najaf",32.0259,44.3462],["كربلاء","Karbala",32.6160,44.0249]]],
+ ["سوريا","Syria","Asia/Damascus","mwl",[["دمشق","Damascus",33.5138,36.2765],["حلب","Aleppo",36.2021,37.1343],["حمص","Homs",34.7324,36.7137],["حماة","Hama",35.1318,36.7578],["اللاذقية","Latakia",35.5317,35.7901]]],
+ ["لبنان","Lebanon","Asia/Beirut","mwl",[["بيروت","Beirut",33.8938,35.5018],["طرابلس","Tripoli",34.4367,35.8497],["صيدا","Sidon",33.5571,35.3729]]],
+ ["الأردن","Jordan","Asia/Amman","jordan",[["عمّان","Amman",31.9539,35.9106],["إربد","Irbid",32.5556,35.8500],["الزرقاء","Zarqa",32.0728,36.0880],["العقبة","Aqaba",29.5267,35.0078]]],
+ ["فلسطين","Palestine","Asia/Hebron","mwl",[["القدس","Jerusalem (Al-Quds)",31.7683,35.2137],["غزة","Gaza",31.5017,34.4668,"Asia/Gaza"],["رام الله","Ramallah",31.9038,35.2034],["نابلس","Nablus",32.2211,35.2544],["الخليل","Hebron",31.5326,35.0998]]],
+ ["السودان","Sudan","Africa/Khartoum","egypt",[["الخرطوم","Khartoum",15.5007,32.5599],["أم درمان","Omdurman",15.6445,32.4777],["بورتسودان","Port Sudan",19.6175,37.2164],["كسلا","Kassala",15.4510,36.4000]]],
+ ["ليبيا","Libya","Africa/Tripoli","egypt",[["طرابلس","Tripoli",32.8872,13.1913],["بنغازي","Benghazi",32.1167,20.0667],["مصراتة","Misrata",32.3754,15.0925],["سبها","Sabha",27.0377,14.4283]]],
+ ["تونس","Tunisia","Africa/Tunis","tunisia",[["تونس العاصمة","Tunis",36.8065,10.1815],["صفاقس","Sfax",34.7406,10.7603],["سوسة","Sousse",35.8256,10.6360],["القيروان","Kairouan",35.6781,10.0963]]],
+ ["الجزائر","Algeria","Africa/Algiers","algeria",[["الجزائر العاصمة","Algiers",36.7538,3.0588],["وهران","Oran",35.6969,-0.6331],["قسنطينة","Constantine",36.3650,6.6147],["عنابة","Annaba",36.9000,7.7667],["تمنراست","Tamanrasset",22.7850,5.5228]]],
+ ["المغرب","Morocco","Africa/Casablanca","morocco",[["الرباط","Rabat",34.0209,-6.8416],["الدار البيضاء","Casablanca",33.5731,-7.5898],["مراكش","Marrakesh",31.6295,-7.9811],["فاس","Fez",34.0181,-5.0078],["طنجة","Tangier",35.7595,-5.8340],["أكادير","Agadir",30.4278,-9.5981]]],
+ ["موريتانيا","Mauritania","Africa/Nouakchott","mwl",[["نواكشوط","Nouakchott",18.0735,-15.9582],["نواذيبو","Nouadhibou",20.9310,-17.0347]]],
+ ["الصومال","Somalia","Africa/Mogadishu","mwl",[["مقديشو","Mogadishu",2.0469,45.3182],["هرجيسا","Hargeisa",9.5600,44.0650]]],
+ ["جيبوتي","Djibouti","Africa/Djibouti","mwl",[["جيبوتي","Djibouti",11.5721,43.1456]]],
+ ["جزر القمر","Comoros","Indian/Comoro","mwl",[["موروني","Moroni",-11.7172,43.2473]]],
+ [null,null,null,"mwl",[]]
 ];
 const CUSTOM = COUNTRIES.length-1;
 const METHODS = {egypt:{fajr:19.5,isha:17.5},umm:{fajr:18.5,ishaMin:90},mwl:{fajr:18,isha:17},kuwait:{fajr:18,isha:17.5},gulf:{fajr:18.2,isha:18.2},qatar:{fajr:18,ishaMin:90},jordan:{fajr:18,isha:18},tunisia:{fajr:18,isha:18},algeria:{fajr:18,isha:17},morocco:{fajr:19,isha:17}};
-const PNAMES = {fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
+const PKEYS = ["fajr","sunrise","dhuhr","asr","maghrib","isha"], P5 = ["fajr","dhuhr","asr","maghrib","isha"];
 
+/* المصادر / Sources */
+const SRC = {
+ agreed:["متفق عليه","Bukhari & Muslim"], bukhari:["رواه البخاري","Sahih al-Bukhari"], muslim:["رواه مسلم","Sahih Muslim"],
+ tirmidhi:["رواه الترمذي","Jami' at-Tirmidhi"], adT:["رواه أبو داود والترمذي","Abu Dawud & at-Tirmidhi"], ad:["رواه أبو داود","Sunan Abu Dawud"],
+ nasHakim:["رواه النسائي في الكبرى والحاكم","an-Nasa'i (al-Kubra) & al-Hakim"], nas:["رواه النسائي وغيره","an-Nasa'i and others"],
+ adNas:["رواه أبو داود والنسائي","Abu Dawud & an-Nasa'i"], bm:["رواه البخاري ومسلم","Bukhari & Muslim"]
+};
+
+/* [عربي، English، مصدر] */
 const HADITH = [
- ["«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»","متفق عليه"],
- ["«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»","متفق عليه"],
- ["«من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت»","متفق عليه"],
- ["«المسلم من سلم المسلمون من لسانه ويده»","متفق عليه"],
- ["«الكلمة الطيبة صدقة»","متفق عليه"],
- ["«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»","متفق عليه"],
- ["«أحب الأعمال إلى الله أدومها وإن قل»","متفق عليه"],
- ["«خيركم من تعلم القرآن وعلمه»","رواه البخاري"],
- ["«لا تغضب»","رواه البخاري"],
- ["«الدين النصيحة»","رواه مسلم"],
- ["«من سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة»","رواه مسلم"],
- ["«من حسن إسلام المرء تركه ما لا يعنيه»","رواه الترمذي"],
- ["«تبسّمك في وجه أخيك لك صدقة»","رواه الترمذي"],
- ["«اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن»","رواه الترمذي"]
+ ["«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»","“Actions are only by intentions, and every person will have only what they intended.”","agreed"],
+ ["«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»","“None of you truly believes until he loves for his brother what he loves for himself.”","agreed"],
+ ["«من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت»","“Whoever believes in Allah and the Last Day, let him speak good or remain silent.”","agreed"],
+ ["«المسلم من سلم المسلمون من لسانه ويده»","“A Muslim is the one from whose tongue and hand the Muslims are safe.”","agreed"],
+ ["«الكلمة الطيبة صدقة»","“A good word is charity.”","agreed"],
+ ["«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»","“Two words are light on the tongue, heavy on the Scale, and beloved to the Most Merciful: SubhanAllahi wa bihamdihi, SubhanAllahil-'Azim.”","agreed"],
+ ["«أحب الأعمال إلى الله أدومها وإن قل»","“The most beloved deeds to Allah are the most consistent, even if they are few.”","agreed"],
+ ["«خيركم من تعلم القرآن وعلمه»","“The best of you are those who learn the Quran and teach it.”","bukhari"],
+ ["«لا تغضب»","“Do not become angry.”","bukhari"],
+ ["«الدين النصيحة»","“The religion is sincere advice.”","muslim"],
+ ["«من سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة»","“Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise.”","muslim"],
+ ["«من حسن إسلام المرء تركه ما لا يعنيه»","“Part of the excellence of a person's Islam is leaving what does not concern him.”","tirmidhi"],
+ ["«تبسّمك في وجه أخيك لك صدقة»","“Your smiling in the face of your brother is charity.”","tirmidhi"],
+ ["«اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن»","“Fear Allah wherever you are, follow a bad deed with a good one and it will erase it, and treat people with good character.”","tirmidhi"]
 ];
 
+/* أدعية قرآنية: [عربي، English، سورة، آية، آية أخيرة] — أدعية نبوية: [عربي، English، مصدر] */
 const DUAS = {
  quran:[
-  ["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","البقرة: ٢٠١",2,201],
-  ["رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ","آل عمران: ٨",3,8],
-  ["رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي","طه: ٢٥–٢٦",20,25],
-  ["رَّبِّ زِدْنِي عِلْمًا","طه: ١١٤",20,114],
-  ["رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ","إبراهيم: ٤٠",14,40],
-  ["رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا","الفرقان: ٧٤",25,74],
-  ["لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ","الأنبياء: ٨٧",21,87]
+  ["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","Our Lord, give us in this world good and in the Hereafter good, and protect us from the punishment of the Fire.",2,201],
+  ["رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ","Our Lord, let not our hearts deviate after You have guided us, and grant us mercy from Yourself. Indeed, You are the Bestower.",3,8],
+  ["رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي","My Lord, expand for me my chest and ease for me my task.",20,25,26],
+  ["رَّبِّ زِدْنِي عِلْمًا","My Lord, increase me in knowledge.",20,114],
+  ["رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ","My Lord, make me an establisher of prayer, and from my descendants. Our Lord, and accept my supplication.",14,40],
+  ["رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا","Our Lord, grant us from among our spouses and offspring comfort to our eyes, and make us a leader for the righteous.",25,74],
+  ["لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ","There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.",21,87]
  ],
  sunnah:[
-  ["اللهم إني أسألك الهدى والتقى والعفاف والغنى","رواه مسلم"],
-  ["يا مقلّب القلوب ثبّت قلبي على دينك","رواه الترمذي"],
-  ["اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضَلَع الدَّين وغلبة الرجال","رواه البخاري"],
-  ["اللهم إنك عفو تحب العفو فاعفُ عني","رواه الترمذي"],
-  ["اللهم أعنّي على ذكرك وشكرك وحسن عبادتك","رواه أبو داود والنسائي"],
-  ["يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين","رواه النسائي في الكبرى والحاكم"]
+  ["اللهم إني أسألك الهدى والتقى والعفاف والغنى","O Allah, I ask You for guidance, piety, chastity and self-sufficiency.","muslim"],
+  ["يا مقلّب القلوب ثبّت قلبي على دينك","O Turner of hearts, keep my heart firm upon Your religion.","tirmidhi"],
+  ["اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضَلَع الدَّين وغلبة الرجال","O Allah, I seek refuge in You from worry and grief, from helplessness and laziness, from cowardice and miserliness, and from being overwhelmed by debt and overpowered by men.","bukhari"],
+  ["اللهم إنك عفو تحب العفو فاعفُ عني","O Allah, You are Pardoning and You love to pardon, so pardon me.","tirmidhi"],
+  ["اللهم أعنّي على ذكرك وشكرك وحسن عبادتك","O Allah, help me to remember You, to thank You, and to worship You well.","adNas"],
+  ["يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين","O Ever-Living, O Sustainer of all, by Your mercy I seek help. Set right all my affairs, and do not leave me to myself even for the blink of an eye.","nasHakim"]
  ]
 };
 
-/* الأذكار: [النص، العدد، المصدر، رابط مصحف اختياري [سورة، آية]] */
-const AM = (m,e)=>({m,e});
-const DHIKR_BASE = [
- [AM("أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. ربِّ أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر",
-     "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. ربِّ أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر"),1,"رواه مسلم"],
- [AM("اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور","اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير"),1,"رواه الترمذي"],
- [AM("سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",null),1,"رواه البخاري"],
- [AM("بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",null),3,"رواه أبو داود والترمذي"],
- [AM("رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا",null),3,"رواه أبو داود والترمذي"],
- [AM("حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",null),7,"رواه أبو داود"],
- [AM("يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين",null),1,"رواه النسائي في الكبرى والحاكم"],
- [AM("لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",null),10,"رواه النسائي وغيره"],
- [AM("سبحان الله وبحمده",null),100,"رواه مسلم"]
+/* الأذكار: {a: عربي، e: English، c: العدد، s: مصدر، l: [سورة، آية]} */
+const Q = [
+ {a:"آية الكرسي",e:"Ayat al-Kursi (the Verse of the Throne)",c:1,s:["البقرة: ٢٥٥","Al-Baqarah 2:255"],l:[2,255]},
+ {a:"سورة الإخلاص",e:"Surat al-Ikhlas",c:3,s:["تُقرأ مع المعوذتين — رواه أبو داود والترمذي","Recited with al-Falaq and an-Nas — Abu Dawud & at-Tirmidhi"],l:[112,1]},
+ {a:"سورة الفلق",e:"Surat al-Falaq",c:3,s:["",""],l:[113,1]},
+ {a:"سورة الناس",e:"Surat an-Nas",c:3,s:["",""],l:[114,1]}
 ];
-const QURAN_DHIKR = [
- ["آية الكرسي",1,"البقرة: ٢٥٥",[2,255]],
- ["سورة الإخلاص",3,"تُقرأ مع المعوذتين — رواه أبو داود والترمذي",[112,1]],
- ["سورة الفلق",3,"",[113,1]],
- ["سورة الناس",3,"",[114,1]]
+const ME = (m,e)=>({m,e});
+const BASE = [
+ {a:ME("أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. ربِّ أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر",
+       "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. ربِّ أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر"),
+  e:ME("We have entered the morning and the dominion belongs to Allah. Praise be to Allah. None has the right to be worshipped but Allah alone, with no partner; His is the dominion and His is the praise, and He is over all things capable. My Lord, I ask You for the good of this day and the good of what follows it, and I seek refuge in You from the evil of this day and the evil of what follows it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.",
+       "We have entered the evening and the dominion belongs to Allah. Praise be to Allah. None has the right to be worshipped but Allah alone, with no partner; His is the dominion and His is the praise, and He is over all things capable. My Lord, I ask You for the good of this night and the good of what follows it, and I seek refuge in You from the evil of this night and the evil of what follows it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave."),c:1,s:SRC.muslim},
+ {a:ME("اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور","اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير"),
+  e:ME("O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.","O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return."),c:1,s:SRC.tirmidhi},
+ {a:ME("سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت"),
+  e:ME("The master of seeking forgiveness: O Allah, You are my Lord; none has the right to be worshipped but You. You created me and I am Your servant, and I keep Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none forgives sins but You."),c:1,s:SRC.bukhari},
+ {a:ME("بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم"),e:ME("In the name of Allah, with whose name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing."),c:3,s:SRC.adT},
+ {a:ME("رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا"),e:ME("I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad ﷺ as my Prophet."),c:3,s:SRC.adT},
+ {a:ME("حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم"),e:ME("Allah is sufficient for me; there is no deity but Him. In Him I put my trust, and He is the Lord of the Mighty Throne."),c:7,s:SRC.ad},
+ {a:ME("يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين"),e:ME("O Ever-Living, O Sustainer of all, by Your mercy I seek help. Set right all my affairs, and do not leave me to myself even for the blink of an eye."),c:1,s:SRC.nasHakim},
+ {a:ME("لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير"),e:ME("None has the right to be worshipped but Allah alone, with no partner. His is the dominion and His is the praise, and He is over all things capable."),c:10,s:SRC.nas},
+ {a:ME("سبحان الله وبحمده"),e:ME("Glory be to Allah and praise be to Him."),c:100,s:SRC.muslim}
 ];
-const morning = [...QURAN_DHIKR, ...DHIKR_BASE.map(([t,c,s])=>[t.m,c,s])];
-const evening = [...QURAN_DHIKR, ...DHIKR_BASE.map(([t,c,s])=>[t.e||t.m,c,s]), ["أعوذ بكلمات الله التامّات من شر ما خلق",3,"رواه مسلم"]];
+const pick = (x,ev)=>ev&&x.e?x.e:x.m;
 const ADHKAR = {
- morning:{n:"الصباح",l:morning},
- evening:{n:"المساء",l:evening},
- prayer:{n:"بعد الصلاة",l:[
-  ["أستغفر الله",3,"رواه مسلم"],
-  ["اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام",1,"رواه مسلم"],
-  ["سبحان الله",33,"رواه مسلم"],["الحمد لله",33,"رواه مسلم"],["الله أكبر",33,"رواه مسلم"],
-  ["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",1,"تمام المئة — رواه مسلم"],
-  ["آية الكرسي",1,"البقرة: ٢٥٥ — رواه النسائي في الكبرى",[2,255]]
- ]},
- sleep:{n:"النوم",l:[
-  ["باسمك اللهم أموت وأحيا",1,"رواه البخاري"],
-  ["آية الكرسي",1,"البقرة: ٢٥٥ — رواه البخاري",[2,255]],
-  ["سورة الإخلاص والمعوذتين (يجمع كفيه وينفث فيهما ويمسح جسده)",3,"رواه البخاري",[112,1]],
-  ["سبحان الله",33,"رواه البخاري ومسلم"],["الحمد لله",33,"رواه البخاري ومسلم"],["الله أكبر",34,"رواه البخاري ومسلم"]
- ]}
+ morning:[...Q, ...BASE.map(x=>({a:pick(x.a,0),e:pick(x.e,0),c:x.c,s:x.s}))],
+ evening:[...Q, ...BASE.map(x=>({a:pick(x.a,1),e:pick(x.e,1),c:x.c,s:x.s})),
+  {a:"أعوذ بكلمات الله التامّات من شر ما خلق",e:"I seek refuge in the perfect words of Allah from the evil of what He has created.",c:3,s:SRC.muslim}],
+ prayer:[
+  {a:"أستغفر الله",e:"I seek Allah's forgiveness.",c:3,s:SRC.muslim},
+  {a:"اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام",e:"O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of majesty and honour.",c:1,s:SRC.muslim},
+  {a:"سبحان الله",e:"Glory be to Allah.",c:33,s:SRC.muslim},{a:"الحمد لله",e:"Praise be to Allah.",c:33,s:SRC.muslim},{a:"الله أكبر",e:"Allah is the Greatest.",c:33,s:SRC.muslim},
+  {a:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",e:"None has the right to be worshipped but Allah alone, with no partner. His is the dominion and His is the praise, and He is over all things capable.",c:1,s:["تمام المئة — رواه مسلم","Completes the hundred — Sahih Muslim"]},
+  {a:"آية الكرسي",e:"Ayat al-Kursi (the Verse of the Throne)",c:1,s:["البقرة: ٢٥٥ — رواه النسائي في الكبرى","Al-Baqarah 2:255 — an-Nasa'i (al-Kubra)"],l:[2,255]}
+ ],
+ sleep:[
+  {a:"باسمك اللهم أموت وأحيا",e:"In Your name, O Allah, I die and I live.",c:1,s:SRC.bukhari},
+  {a:"آية الكرسي",e:"Ayat al-Kursi (the Verse of the Throne)",c:1,s:["البقرة: ٢٥٥ — رواه البخاري","Al-Baqarah 2:255 — Sahih al-Bukhari"],l:[2,255]},
+  {a:"سورة الإخلاص والمعوذتين (يجمع كفيه وينفث فيهما ويمسح جسده)",e:"Al-Ikhlas, al-Falaq and an-Nas (cup your hands, blow lightly into them, and wipe over your body)",c:3,s:SRC.bukhari,l:[112,1]},
+  {a:"سبحان الله",e:"Glory be to Allah.",c:33,s:SRC.bm},{a:"الحمد لله",e:"Praise be to Allah.",c:33,s:SRC.bm},{a:"الله أكبر",e:"Allah is the Greatest.",c:34,s:SRC.bm}
+ ]
 };
-const TASBEEH = ["سبحان الله","الحمد لله","الله أكبر","لا إله إلا الله","أستغفر الله","سبحان الله وبحمده، سبحان الله العظيم","لا حول ولا قوة إلا بالله","اللهم صلِّ وسلم على نبينا محمد"];
-
-const PROPHETS = [
- ["آدم","أبو البشر","خلقه الله بيده من طين ونفخ فيه من روحه، وعلّمه الأسماء كلها، وأمر الملائكة بالسجود له فسجدوا إلا إبليس أبى واستكبر. أسكنه الله الجنة هو وزوجه، ونهاهما عن شجرة واحدة، فوسوس لهما الشيطان فأكلا منها، ثم تلقّى آدم من ربه كلمات فتاب عليه، وأُهبطا إلى الأرض.","الكِبر أول معصية عُصي الله بها، وباب التوبة مفتوح لمن رجع.",[["البقرة ٣٠",2,30],["الأعراف ١١",7,11],["طه ١١٥",20,115]]],
- ["نوح","أول الرسل إلى أهل الأرض","دعا قومه إلى عبادة الله وحده ألف سنة إلا خمسين عامًا، ليلًا ونهارًا وسرًّا وجهرًا، فما آمن معه إلا قليل. أمره الله أن يصنع السفينة فسخروا منه، ثم جاء الطوفان فحمل فيها من آمن ومن كل زوجين اثنين، وغرق المكذبون ومنهم ابنه.","الصبر الطويل على الدعوة، والنجاة بالإيمان والعمل لا بالنسب.",[["هود ٢٥",11,25],["نوح",71,1],["العنكبوت ١٤",29,14]]],
- ["هود","رسول الله إلى عاد","أُرسل إلى قوم عاد بالأحقاف، وكانوا أهل قوة وبنيان حتى قالوا: من أشد منا قوة؟ دعاهم إلى التوحيد والاستغفار فكذّبوه، فأرسل الله عليهم ريحًا صرصرًا عاتية سبع ليال وثمانية أيام، ونجّى هودًا ومن آمن معه.","القوة والحضارة لا تغني عن أصحابها شيئًا إذا كفروا بنعمة الله.",[["هود ٥٠",11,50],["الأحقاف ٢١",46,21],["الحاقة ٦",69,6]]],
- ["صالح","رسول الله إلى ثمود","أُرسل إلى ثمود الذين كانوا ينحتون من الجبال بيوتًا. طلبوا آية فأخرج الله لهم الناقة، وأمرهم ألا يمسّوها بسوء وأن يكون لها شِرب يوم ولهم شِرب يوم، فعقروها وتحدّوا صالحًا، فأخذتهم الصيحة والرجفة، ونجّى الله صالحًا والذين آمنوا معه.","من طلب الآية ثم كذّب بها فقد استحق العقوبة، والجماعة تُحاسَب على رضاها بفعل المفسد.",[["الأعراف ٧٣",7,73],["هود ٦١",11,61],["الشمس ١١",91,11]]],
- ["إبراهيم","خليل الرحمن وأبو الأنبياء","حطّم أصنام قومه ليبيّن لهم أنها لا تنفع ولا تضر، فألقوه في النار فقال الله: يا نار كوني بردًا وسلامًا على إبراهيم. ترك هاجر وابنه إسماعيل بوادٍ غير ذي زرع عند البيت الحرام، ثم ابتُلي برؤيا ذبح ابنه فاستسلما لأمر الله ففداه الله بذبح عظيم، ورفع مع إسماعيل قواعد الكعبة.","التوكل الكامل على الله، والتسليم لأمره حتى في أصعب الابتلاءات.",[["الأنبياء ٥١",21,51],["الصافات ٨٣",37,83],["البقرة ١٢٤",2,124],["إبراهيم ٣٥",14,35]]],
- ["لوط","رسول الله إلى قرى سدوم","آمن بإبراهيم وهاجر معه، ثم أرسله الله إلى قوم كانوا يأتون الفاحشة ويقطعون السبيل، فنهاهم فأبوا وهمّوا بإخراجه. فنجّاه الله وأهله إلا امرأته، وجعل عالي قريتهم سافلها وأمطر عليهم حجارة.","السكوت عن المنكر والرضا به يجرّ الهلاك، والقرابة لا تنفع من خالف الحق.",[["هود ٧٧",11,77],["الحجر ٥٧",15,57],["الشعراء ١٦٠",26,160]]],
- ["شعيب","خطيب الأنبياء","أُرسل إلى أهل مدين، وكانوا ينقصون المكيال والميزان ويبخسون الناس أشياءهم، فدعاهم إلى التوحيد والعدل في المعاملة، فسخروا منه وهددوه بالرجم، فأخذتهم الرجفة والصيحة، ونجّى الله شعيبًا والذين آمنوا معه.","الأمانة في البيع والشراء من صميم الدين، والغش يُذهب البركة.",[["الأعراف ٨٥",7,85],["هود ٨٤",11,84]]],
- ["يوسف","الصدّيق، وقصته أحسن القصص","رأى في منامه أحد عشر كوكبًا والشمس والقمر له ساجدين، فحسده إخوته وألقوه في الجب، ثم بيع في مصر. صبر على فتنة امرأة العزيز وسُجن ظلمًا، ثم فسّر رؤيا الملك فجعله على خزائن الأرض، وجمع الله شمله بأبيه يعقوب وإخوته فعفا عنهم وقال: لا تثريب عليكم اليوم.","الصبر والعفّة يُعقبان التمكين، والعفو عند المقدرة من أخلاق الأنبياء.",[["سورة يوسف",12,1],["يوسف ٤",12,4],["يوسف ٩٢",12,92]]],
- ["أيوب","نبي الصبر","ابتلاه الله في ماله وولده وجسده سنين طويلة فصبر واحتسب، ثم نادى ربه: أني مسّني الضر وأنت أرحم الراحمين، فاستجاب الله له وكشف ما به من ضر، وآتاه أهله ومثلهم معهم رحمة منه.","الصبر على البلاء والشكوى إلى الله وحده مفتاح الفرج.",[["الأنبياء ٨٣",21,83],["ص ٤١",38,41]]],
- ["يونس","ذو النون","دعا قومه فكذبوه، فخرج مغاضبًا قبل أن يأذن الله له، فركب السفينة ثم التقمه الحوت، فنادى في الظلمات: لا إله إلا أنت سبحانك إني كنت من الظالمين، فنجّاه الله من الغم. ورجع إلى قومه فوجدهم قد آمنوا فمتّعهم الله إلى حين.","دعاء الكرب واللجوء إلى الله ينجّي من أشد الضيق.",[["الأنبياء ٨٧",21,87],["الصافات ١٣٩",37,139],["يونس ٩٨",10,98]]],
- ["موسى","كليم الله","وُلد في زمن فرعون الذي كان يذبح أبناء بني إسرائيل، فألقته أمه في اليم بوحي من الله فالتقطه آل فرعون ونشأ في قصره. كلّمه الله عند جبل الطور وأرسله مع أخيه هارون إلى فرعون بالآيات، فلما طغى فرعون وتبعهم بجنوده فلق الله البحر لموسى وقومه وأغرق فرعون.","تدبير الله فوق كل تدبير، والظلم مهما طال نهايته الزوال.",[["القصص ٣",28,3],["طه ٩",20,9],["الشعراء ١٠",26,10],["الأعراف ١٠٣",7,103]]],
- ["داود وسليمان","الملك والحكمة","قتل داود جالوت وآتاه الله الملك والحكمة، وأنزل عليه الزبور، وألان له الحديد، وكانت الجبال والطير تسبّح معه. وورثه ابنه سليمان، فسخّر الله له الريح والجن، وعلّمه منطق الطير، ومن قصصه النملة التي حذّرت قومها، والهدهد، وملكة سبأ التي أسلمت معه لله رب العالمين.","النعمة والملك يُقابلان بالشكر لا بالغرور: هذا من فضل ربي ليبلوني أأشكر أم أكفر.",[["البقرة ٢٥١",2,251],["سبأ ١٠",34,10],["النمل ١٥",27,15],["ص ١٧",38,17]]],
- ["زكريا ويحيى","الدعاء المستجاب","كفل زكريا مريم، وكان يجد عندها رزقًا، فدعا ربه وقد بلغ الكِبر وامرأته عاقر: رب هب لي من لدنك ذرية طيبة، فبشّره الله بيحيى الذي لم يجعل له من قبل سميًّا، وآتاه الحكم صبيًّا، وكان برًّا بوالديه.","لا يأس مع الدعاء، فالله على كل شيء قدير مهما بدت الأسباب منقطعة.",[["آل عمران ٣٧",3,37],["مريم ٢",19,2],["الأنبياء ٨٩",21,89]]],
- ["عيسى","روح الله وكلمته","وُلد من مريم البتول بلا أب بكلمة من الله، وتكلّم في المهد، وأيّده الله بالمعجزات فكان يبرئ الأكمه والأبرص ويحيي الموتى بإذن الله، وأنزل عليه الإنجيل. ولما مكر به أعداؤه رفعه الله إليه، وما قتلوه وما صلبوه.","قدرة الله لا تحدها الأسباب، والأنبياء عباد لله يدعون إلى توحيده.",[["آل عمران ٤٥",3,45],["مريم ١٦",19,16],["المائدة ١١٠",5,110],["النساء ١٥٧",4,157]]],
- ["محمد ﷺ","خاتم الأنبياء والمرسلين","وُلد في مكة عام الفيل، ونزل عليه الوحي في غار حراء وهو في الأربعين من عمره، فدعا إلى التوحيد في مكة ثلاث عشرة سنة صابرًا على الأذى، ثم هاجر إلى المدينة فبنى المسجد وآخى بين المهاجرين والأنصار، وفتح الله عليه مكة، وتوفي ﷺ بعد أن أكمل الله به الدين. وما أرسلناك إلا رحمة للعالمين.","القدوة الكاملة في الرحمة والصبر وحسن الخلق.",[["الأنبياء ١٠٧",21,107],["الأحزاب ٤٠",33,40],["الفتح",48,1],["الضحى",93,1]]]
+const TASBEEH = [
+ ["سبحان الله","SubhanAllah — Glory be to Allah"],["الحمد لله","Alhamdulillah — Praise be to Allah"],["الله أكبر","Allahu Akbar — Allah is the Greatest"],
+ ["لا إله إلا الله","La ilaha illallah — None is worthy of worship but Allah"],["أستغفر الله","Astaghfirullah — I seek Allah's forgiveness"],
+ ["سبحان الله وبحمده، سبحان الله العظيم","SubhanAllahi wa bihamdihi, SubhanAllahil-'Azim"],["لا حول ولا قوة إلا بالله","La hawla wa la quwwata illa billah — No power nor strength except with Allah"],
+ ["اللهم صلِّ وسلم على نبينا محمد","Allahumma salli wa sallim 'ala nabiyyina Muhammad"]
 ];
 
-/* ---------- أدوات ---------- */
+/* [عربي، English، لقب، title، القصة، story، العبرة، lesson، [[سورة، آية]]] */
+const PROPHETS = [
+ ["آدم","Adam","أبو البشر","Father of mankind",
+  "خلقه الله بيده من طين ونفخ فيه من روحه، وعلّمه الأسماء كلها، وأمر الملائكة بالسجود له فسجدوا إلا إبليس أبى واستكبر. أسكنه الله الجنة هو وزوجه، ونهاهما عن شجرة واحدة، فوسوس لهما الشيطان فأكلا منها، ثم تلقّى آدم من ربه كلمات فتاب عليه، وأُهبطا إلى الأرض.",
+  "Allah created him with His own hands from clay, breathed into him of His spirit, and taught him the names of all things. He commanded the angels to prostrate to him, and they did, except Iblis, who refused out of arrogance. Allah let Adam and his wife dwell in Paradise and forbade them a single tree; Satan whispered to them and they ate from it. Then Adam received words from his Lord, Allah accepted his repentance, and they were sent down to earth.",
+  "الكِبر أول معصية عُصي الله بها، وباب التوبة مفتوح لمن رجع.","Arrogance was the first sin committed against Allah, and the door of repentance is open to whoever returns.",[[2,30],[7,11],[20,115]]],
+ ["نوح","Nuh (Noah)","أول الرسل إلى أهل الأرض","The first messenger to the people of the earth",
+  "دعا قومه إلى عبادة الله وحده ألف سنة إلا خمسين عامًا، ليلًا ونهارًا وسرًّا وجهرًا، فما آمن معه إلا قليل. أمره الله أن يصنع السفينة فسخروا منه، ثم جاء الطوفان فحمل فيها من آمن ومن كل زوجين اثنين، وغرق المكذبون ومنهم ابنه.",
+  "He called his people to worship Allah alone for nine hundred and fifty years, by night and by day, privately and openly, yet only a few believed. Allah commanded him to build the Ark while they mocked him. Then the Flood came; he carried the believers and a pair of every kind, and the deniers drowned, among them his own son.",
+  "الصبر الطويل على الدعوة، والنجاة بالإيمان والعمل لا بالنسب.","Long patience in calling to the truth; salvation comes through faith and deeds, not lineage.",[[11,25],[71,1],[29,14]]],
+ ["هود","Hud","رسول الله إلى عاد","Messenger to the people of 'Ad",
+  "أُرسل إلى قوم عاد بالأحقاف، وكانوا أهل قوة وبنيان حتى قالوا: من أشد منا قوة؟ دعاهم إلى التوحيد والاستغفار فكذّبوه، فأرسل الله عليهم ريحًا صرصرًا عاتية سبع ليال وثمانية أيام، ونجّى هودًا ومن آمن معه.",
+  "He was sent to the people of 'Ad in al-Ahqaf, a people of great strength and buildings who boasted, “Who is greater than us in strength?” He called them to worship Allah alone and seek His forgiveness, but they denied him, so Allah sent upon them a furious, roaring wind for seven nights and eight days, and saved Hud and those who believed with him.",
+  "القوة والحضارة لا تغني عن أصحابها شيئًا إذا كفروا بنعمة الله.","Power and civilisation avail nothing when people are ungrateful for Allah's blessings.",[[11,50],[46,21],[69,6]]],
+ ["صالح","Salih","رسول الله إلى ثمود","Messenger to the people of Thamud",
+  "أُرسل إلى ثمود الذين كانوا ينحتون من الجبال بيوتًا. طلبوا آية فأخرج الله لهم الناقة، وأمرهم ألا يمسّوها بسوء وأن يكون لها شِرب يوم ولهم شِرب يوم، فعقروها وتحدّوا صالحًا، فأخذتهم الصيحة والرجفة، ونجّى الله صالحًا والذين آمنوا معه.",
+  "He was sent to Thamud, who carved homes out of the mountains. They demanded a sign, so Allah brought forth the she-camel and commanded them not to harm her and to share the water with her, a day for her and a day for them. They hamstrung her and challenged Salih, so the blast and the earthquake seized them, and Allah saved Salih and the believers.",
+  "من طلب الآية ثم كذّب بها فقد استحق العقوبة، والجماعة تُحاسَب على رضاها بفعل المفسد.","Whoever asks for a sign and then denies it deserves punishment, and a community is accountable when it approves of the wrongdoer's deed.",[[7,73],[11,61],[91,11]]],
+ ["إبراهيم","Ibrahim (Abraham)","خليل الرحمن وأبو الأنبياء","Friend of the Most Merciful and father of the prophets",
+  "حطّم أصنام قومه ليبيّن لهم أنها لا تنفع ولا تضر، فألقوه في النار فقال الله: يا نار كوني بردًا وسلامًا على إبراهيم. ترك هاجر وابنه إسماعيل بوادٍ غير ذي زرع عند البيت الحرام، ثم ابتُلي برؤيا ذبح ابنه فاستسلما لأمر الله ففداه الله بذبح عظيم، ورفع مع إسماعيل قواعد الكعبة.",
+  "He broke his people's idols to show them they could neither benefit nor harm, so they threw him into the fire, and Allah said: “O fire, be coolness and safety upon Ibrahim.” He left Hajar and their son Isma'il in an uncultivated valley by the Sacred House. He was then tested with a dream of sacrificing his son; both submitted to Allah's command, and Allah ransomed him with a great sacrifice. Together with Isma'il he raised the foundations of the Ka'bah.",
+  "التوكل الكامل على الله، والتسليم لأمره حتى في أصعب الابتلاءات.","Complete trust in Allah and submission to His command, even in the hardest trials.",[[21,51],[37,83],[2,124],[14,35]]],
+ ["لوط","Lut (Lot)","رسول الله إلى قرى سدوم","Messenger to the towns of Sodom",
+  "آمن بإبراهيم وهاجر معه، ثم أرسله الله إلى قوم كانوا يأتون الفاحشة ويقطعون السبيل، فنهاهم فأبوا وهمّوا بإخراجه. فنجّاه الله وأهله إلا امرأته، وجعل عالي قريتهم سافلها وأمطر عليهم حجارة.",
+  "He believed in Ibrahim and migrated with him. Allah then sent him to a people who committed indecency and waylaid travellers. He forbade them, but they refused and plotted to expel him. Allah saved him and his family, except his wife, turned their town upside down, and rained stones upon them.",
+  "السكوت عن المنكر والرضا به يجرّ الهلاك، والقرابة لا تنفع من خالف الحق.","Silence about evil and approval of it bring ruin, and kinship does not benefit one who opposes the truth.",[[11,77],[15,57],[26,160]]],
+ ["شعيب","Shu'ayb","خطيب الأنبياء","The orator of the prophets",
+  "أُرسل إلى أهل مدين، وكانوا ينقصون المكيال والميزان ويبخسون الناس أشياءهم، فدعاهم إلى التوحيد والعدل في المعاملة، فسخروا منه وهددوه بالرجم، فأخذتهم الرجفة والصيحة، ونجّى الله شعيبًا والذين آمنوا معه.",
+  "He was sent to the people of Madyan, who gave short measure and weight and cheated people of their due. He called them to worship Allah alone and to deal justly, but they mocked him and threatened to stone him, so the earthquake and the blast seized them, and Allah saved Shu'ayb and the believers.",
+  "الأمانة في البيع والشراء من صميم الدين، والغش يُذهب البركة.","Honesty in buying and selling is at the heart of the religion, and cheating removes blessing.",[[7,85],[11,84]]],
+ ["يوسف","Yusuf (Joseph)","الصدّيق، وقصته أحسن القصص","The truthful one; his story is the best of stories",
+  "رأى في منامه أحد عشر كوكبًا والشمس والقمر له ساجدين، فحسده إخوته وألقوه في الجب، ثم بيع في مصر. صبر على فتنة امرأة العزيز وسُجن ظلمًا، ثم فسّر رؤيا الملك فجعله على خزائن الأرض، وجمع الله شمله بأبيه يعقوب وإخوته فعفا عنهم وقال: لا تثريب عليكم اليوم.",
+  "He saw in a dream eleven stars, the sun and the moon prostrating to him. His brothers envied him and threw him into a well, and he was sold in Egypt. He stayed patient through the temptation of the governor's wife and was unjustly imprisoned. Then he interpreted the king's dream and was put in charge of the storehouses of the land, and Allah reunited him with his father Ya'qub and his brothers, whom he forgave, saying: “No blame upon you today.”",
+  "الصبر والعفّة يُعقبان التمكين، والعفو عند المقدرة من أخلاق الأنبياء.","Patience and chastity lead to honour, and forgiving when able is the character of the prophets.",[[12,1],[12,4],[12,92]]],
+ ["أيوب","Ayyub (Job)","نبي الصبر","The prophet of patience",
+  "ابتلاه الله في ماله وولده وجسده سنين طويلة فصبر واحتسب، ثم نادى ربه: أني مسّني الضر وأنت أرحم الراحمين، فاستجاب الله له وكشف ما به من ضر، وآتاه أهله ومثلهم معهم رحمة منه.",
+  "Allah tested him in his wealth, his children and his body for many years, and he remained patient. Then he called to his Lord: “Indeed, adversity has touched me, and You are the Most Merciful of the merciful.” Allah answered him, removed his affliction, and gave him back his family and the like of them with them, as a mercy from Him.",
+  "الصبر على البلاء والشكوى إلى الله وحده مفتاح الفرج.","Patience in hardship, complaining to Allah alone, is the key to relief.",[[21,83],[38,41]]],
+ ["يونس","Yunus (Jonah)","ذو النون","Dhun-Nun, the companion of the whale",
+  "دعا قومه فكذبوه، فخرج مغاضبًا قبل أن يأذن الله له، فركب السفينة ثم التقمه الحوت، فنادى في الظلمات: لا إله إلا أنت سبحانك إني كنت من الظالمين، فنجّاه الله من الغم. ورجع إلى قومه فوجدهم قد آمنوا فمتّعهم الله إلى حين.",
+  "He called his people and they rejected him, so he left in anger before Allah permitted him. He boarded a ship and was then swallowed by the whale, and he called out in the darkness: “There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.” Allah saved him from distress. He returned to his people and found they had believed, and Allah gave them enjoyment for a time.",
+  "دعاء الكرب واللجوء إلى الله ينجّي من أشد الضيق.","Calling upon Allah in distress saves from the tightest of straits.",[[21,87],[37,139],[10,98]]],
+ ["موسى","Musa (Moses)","كليم الله","The one to whom Allah spoke",
+  "وُلد في زمن فرعون الذي كان يذبح أبناء بني إسرائيل، فألقته أمه في اليم بوحي من الله فالتقطه آل فرعون ونشأ في قصره. كلّمه الله عند جبل الطور وأرسله مع أخيه هارون إلى فرعون بالآيات، فلما طغى فرعون وتبعهم بجنوده فلق الله البحر لموسى وقومه وأغرق فرعون.",
+  "He was born when Pharaoh was slaughtering the sons of the Children of Israel. By Allah's inspiration his mother placed him in the river, and Pharaoh's household picked him up, so he grew up in the palace. Allah spoke to him at Mount Tur and sent him with his brother Harun to Pharaoh with clear signs. When Pharaoh transgressed and pursued them with his soldiers, Allah parted the sea for Musa and his people and drowned Pharaoh.",
+  "تدبير الله فوق كل تدبير، والظلم مهما طال نهايته الزوال.","Allah's plan is above every plan, and oppression, however long it lasts, comes to an end.",[[28,3],[20,9],[26,10],[7,103]]],
+ ["داود وسليمان","Dawud & Sulayman (David & Solomon)","الملك والحكمة","Kingship and wisdom",
+  "قتل داود جالوت وآتاه الله الملك والحكمة، وأنزل عليه الزبور، وألان له الحديد، وكانت الجبال والطير تسبّح معه. وورثه ابنه سليمان، فسخّر الله له الريح والجن، وعلّمه منطق الطير، ومن قصصه النملة التي حذّرت قومها، والهدهد، وملكة سبأ التي أسلمت معه لله رب العالمين.",
+  "Dawud killed Jalut (Goliath), and Allah gave him kingship and wisdom, revealed to him the Zabur (Psalms), and softened iron for him, and the mountains and the birds glorified Allah with him. His son Sulayman inherited from him; Allah subjected the wind and the jinn to him and taught him the speech of birds. Among his stories are the ant that warned its colony, the hoopoe, and the Queen of Sheba, who submitted with him to Allah, Lord of the worlds.",
+  "النعمة والملك يُقابلان بالشكر لا بالغرور: هذا من فضل ربي ليبلوني أأشكر أم أكفر.","Blessings and power call for gratitude, not pride: “This is from the favour of my Lord, to test me whether I will be grateful or ungrateful.”",[[2,251],[34,10],[27,15],[38,17]]],
+ ["زكريا ويحيى","Zakariyya & Yahya","الدعاء المستجاب","The answered prayer",
+  "كفل زكريا مريم، وكان يجد عندها رزقًا، فدعا ربه وقد بلغ الكِبر وامرأته عاقر: رب هب لي من لدنك ذرية طيبة، فبشّره الله بيحيى الذي لم يجعل له من قبل سميًّا، وآتاه الحكم صبيًّا، وكان برًّا بوالديه.",
+  "Zakariyya was the guardian of Maryam and would find provision with her. Though he had reached old age and his wife was barren, he called upon his Lord: “My Lord, grant me from Yourself a good offspring.” Allah gave him glad tidings of Yahya, a name given to no one before him, who was granted wisdom while still a child and was dutiful to his parents.",
+  "لا يأس مع الدعاء، فالله على كل شيء قدير مهما بدت الأسباب منقطعة.","Never despair while making du'a; Allah is capable of all things, even when the means seem cut off.",[[3,37],[19,2],[21,89]]],
+ ["عيسى","'Isa (Jesus)","روح الله وكلمته","A word from Allah and a spirit from Him",
+  "وُلد من مريم البتول بلا أب بكلمة من الله، وتكلّم في المهد، وأيّده الله بالمعجزات فكان يبرئ الأكمه والأبرص ويحيي الموتى بإذن الله، وأنزل عليه الإنجيل. ولما مكر به أعداؤه رفعه الله إليه، وما قتلوه وما صلبوه.",
+  "He was born to the virgin Maryam without a father, by a word from Allah, and he spoke in the cradle. Allah supported him with miracles: he healed the blind and the leper and gave life to the dead by Allah's permission, and Allah revealed to him the Injil (Gospel). When his enemies plotted against him, Allah raised him up to Himself; they neither killed him nor crucified him.",
+  "قدرة الله لا تحدها الأسباب، والأنبياء عباد لله يدعون إلى توحيده.","Allah's power is not bound by means, and the prophets are servants of Allah who call to His oneness.",[[3,45],[19,16],[5,110],[4,157]]],
+ ["محمد ﷺ","Muhammad ﷺ","خاتم الأنبياء والمرسلين","Seal of the prophets and messengers",
+  "وُلد في مكة عام الفيل، ونزل عليه الوحي في غار حراء وهو في الأربعين من عمره، فدعا إلى التوحيد في مكة ثلاث عشرة سنة صابرًا على الأذى، ثم هاجر إلى المدينة فبنى المسجد وآخى بين المهاجرين والأنصار، وفتح الله عليه مكة، وتوفي ﷺ بعد أن أكمل الله به الدين. وما أرسلناك إلا رحمة للعالمين.",
+  "He was born in Makkah in the Year of the Elephant, and revelation came to him in the Cave of Hira when he was forty. He called to the worship of Allah alone in Makkah for thirteen years, patient through persecution, then migrated to Madinah, where he built the mosque and joined the Emigrants and the Helpers in brotherhood. Allah granted him the conquest of Makkah, and he passed away ﷺ after Allah had perfected the religion through him. “And We have not sent you except as a mercy to the worlds.”",
+  "القدوة الكاملة في الرحمة والصبر وحسن الخلق.","The perfect example of mercy, patience and good character.",[[21,107],[33,40],[48,1],[93,1]]]
+];
+
+const RECITERS=[
+ ["مشاري العفاسي","Mishary Alafasy",["https://server8.mp3quran.net/afs/"],"ar.alafasy"],
+ ["عبد الباسط عبد الصمد (مرتل)","Abdul Basit Abdul Samad (Murattal)",["https://server7.mp3quran.net/basit/"],"ar.abdulbasitmurattal"],
+ ["محمد صديق المنشاوي (مرتل)","Muhammad Siddiq al-Minshawi (Murattal)",["https://server10.mp3quran.net/minsh/"],"ar.minshawi"],
+ ["محمود خليل الحصري","Mahmoud Khalil al-Husary",["https://server13.mp3quran.net/husr/"],"ar.husary"],
+ ["ماهر المعيقلي","Maher al-Muaiqly",["https://server12.mp3quran.net/maher/"],"ar.mahermuaiqly"],
+ ["عبد الرحمن السديس","Abdul Rahman al-Sudais",["https://server11.mp3quran.net/sds/"],"ar.abdurrahmaansudais"]
+];
+
+/* ================= أدوات / Helpers ================= */
 const $ = id=>document.getElementById(id);
 const AR = n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const fromAr = s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const toast = t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1800)};
-const copy = async t=>{try{await navigator.clipboard.writeText(t);toast("اتنسخ ✓")}catch(e){toast("النسخ مش متاح هنا")}};
-
-let S = {v:2,country:0,city:0,method:"egypt",asr:1,lat:"",lng:"",fs:28,bm:null,dk:{},dkTab:"morning",t:{sel:0,target:33,count:0,total:0},rec:0,auto:1,ad:{on:0,pre:0,p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1},fired:{}}};
+let S = {v:2,lang:"",country:0,city:0,method:"egypt",asr:1,lat:"",lng:"",fs:28,bm:null,dk:{},dkTab:"morning",t:{sel:0,target:33,count:0,total:0},rec:0,auto:1,ad:{on:0,pre:0,p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1},fired:{}}};
+const en = ()=>S.lang==="en";
+const L = ()=>T[S.lang]||T.ar;
+const N = n=>en()?String(n):AR(n);
+const t = (k,vars)=>{let s=L()[k];if(s==null)s=T.ar[k]??k;if(vars)for(const v in vars)s=s.split("{"+v+"}").join(vars[v]);return s};
+const src = s=>s?(en()?s[1]:s[0]):"";
+const sName = n=>en()?SURAHS[n-1][3]:SURAHS[n-1][0];
+const ref = (s,v,v2)=>en()?`${SURAHS[s-1][3]} ${s}:${v}${v2?"–"+v2:""}`:`${SURAHS[s-1][0]}: ${AR(v)}${v2?"–"+AR(v2):""}`;
+const chip = (s,v)=>en()?SURAHS[s-1][3]+(v>1?" "+s+":"+v:""):(v>1?SURAHS[s-1][0]+" "+AR(v):"سورة "+SURAHS[s-1][0]);
+const toast = m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1800)};
+const copy = async m=>{try{await navigator.clipboard.writeText(m);toast(t("copied"))}catch(e){toast(t("noCopy"))}};
+const buzz = ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const KEY = "maan-fil-janna";
 const save = ()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const load = d=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}o=o||d;if(o&&typeof o==="object"&&o.v!==2){o.country=o.city===27?CUSTOM:0;o.city=o.city<16?o.city:0;o.v=2}
- if(o&&typeof o==="object"){S={...S,...o,t:{...S.t,...(o.t||{})},ad:{...S.ad,...(o.ad||{}),p:{...S.ad.p,...((o.ad||{}).p||{})}}}}};
+const load = d=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}o=o||d;
+ if(o&&typeof o==="object"&&o.v!==2){o.country=o.city===27?CUSTOM:0;o.city=o.city<16?o.city:0;o.v=2}
+ if(o&&typeof o==="object"){S={...S,...o,t:{...S.t,...(o.t||{})},ad:{...S.ad,...(o.ad||{}),p:{...S.ad.p,...((o.ad||{}).p||{})}}}}
+ if(S.lang!=="ar"&&S.lang!=="en")S.lang=/^ar/i.test(navigator.language||"ar")?"ar":"en";
+};
 
-/* ---------- حساب المواقيت ---------- */
+/* ================= حساب المواقيت / Prayer times ================= */
 const d2r=x=>x*Math.PI/180, r2d=x=>x*180/Math.PI;
 const fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
 const fh=h=>fix(h,24);
 function julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
-function sun(jd){const D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*Math.sin(d2r(g))+.020*Math.sin(d2r(2*g)),360),e=23.439-.00000036*D;
- const RA=r2d(Math.atan2(Math.cos(d2r(e))*Math.sin(d2r(L)),Math.cos(d2r(L))))/15;return{decl:r2d(Math.asin(Math.sin(d2r(e))*Math.sin(d2r(L)))),eqt:q/15-fh(RA)}}
+function sun(jd){const D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),Ls=fix(q+1.915*Math.sin(d2r(g))+.020*Math.sin(d2r(2*g)),360),e=23.439-.00000036*D;
+ const RA=r2d(Math.atan2(Math.cos(d2r(e))*Math.sin(d2r(Ls)),Math.cos(d2r(Ls))))/15;return{decl:r2d(Math.asin(Math.sin(d2r(e))*Math.sin(d2r(Ls)))),eqt:q/15-fh(RA)}}
 function prayerTimes(y,m,d,lat,lng,tz,meth,asrF){
  const jd=julian(y,m,d)-lng/(15*24);
- const mid=t=>fh(12-sun(jd+t).eqt);
- const ang=(a,t,ccw)=>{const dec=sun(jd+t).decl,c=(-Math.sin(d2r(a))-Math.sin(d2r(dec))*Math.sin(d2r(lat)))/(Math.cos(d2r(dec))*Math.cos(d2r(lat)));const T=r2d(Math.acos(Math.max(-1,Math.min(1,c))))/15;return mid(t)+(ccw?-T:T)};
- const asr=t=>{const dec=sun(jd+t).decl;return ang(-r2d(Math.atan(1/(asrF+Math.tan(d2r(Math.abs(lat-dec)))))),t)};
- let T={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18,isha:18};
- for(let i=0;i<2;i++){const p={};for(const k in T)p[k]=T[k]/24;
-  T={fajr:ang(meth.fajr,p.fajr,true),sunrise:ang(.833,p.sunrise,true),dhuhr:mid(p.dhuhr),asr:asr(p.asr),maghrib:ang(.833,p.maghrib),isha:meth.ishaMin?T.isha:ang(meth.isha,p.isha)};
-  if(meth.ishaMin)T.isha=T.maghrib+meth.ishaMin/60;}
- for(const k in T)T[k]+=tz-lng/15;
- T.dhuhr+=1/60;
- return T;
+ const mid=x=>fh(12-sun(jd+x).eqt);
+ const ang=(a,x,ccw)=>{const dec=sun(jd+x).decl,c=(-Math.sin(d2r(a))-Math.sin(d2r(dec))*Math.sin(d2r(lat)))/(Math.cos(d2r(dec))*Math.cos(d2r(lat)));const H=r2d(Math.acos(Math.max(-1,Math.min(1,c))))/15;return mid(x)+(ccw?-H:H)};
+ const asr=x=>{const dec=sun(jd+x).decl;return ang(-r2d(Math.atan(1/(asrF+Math.tan(d2r(Math.abs(lat-dec)))))),x)};
+ let P={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18,isha:18};
+ for(let i=0;i<2;i++){const p={};for(const k in P)p[k]=P[k]/24;
+  P={fajr:ang(meth.fajr,p.fajr,true),sunrise:ang(.833,p.sunrise,true),dhuhr:mid(p.dhuhr),asr:asr(p.asr),maghrib:ang(.833,p.maghrib),isha:meth.ishaMin?P.isha:ang(meth.isha,p.isha)};
+  if(meth.ishaMin)P.isha=P.maghrib+meth.ishaMin/60;}
+ for(const k in P)P[k]+=tz-lng/15;
+ P.dhuhr+=1/60;
+ return P;
 }
-function zoneParts(zone,date){const p=new Intl.DateTimeFormat("en-US",{timeZone:zone,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(date);const g=t=>+p.find(x=>x.type===t).value;return{y:g("year"),m:g("month"),d:g("day"),h:g("hour")%24,mi:g("minute")}}
+function zoneParts(zone,date){const p=new Intl.DateTimeFormat("en-US",{timeZone:zone,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(date);const g=x=>+p.find(y=>y.type===x).value;return{y:g("year"),m:g("month"),d:g("day"),h:g("hour")%24,mi:g("minute")}}
 function tzOffset(zone,date){const z=zoneParts(zone,date);return(Date.UTC(z.y,z.m-1,z.d,z.h,z.mi)-Math.floor(date.getTime()/60000)*60000)/3600000}
-const fmt=h=>{h=fh(h+0.5/60);let H=Math.floor(h),M=Math.floor((h-H)*60);const ap=H<12?"ص":"م";H=H%12||12;return AR(H)+":"+AR(String(M).padStart(2,"0"))+" "+ap};
+const fmt=h=>{h=fh(h+0.5/60);let H=Math.floor(h),M=Math.floor((h-H)*60);const ap=H<12?t("am"):t("pm");H=H%12||12;return N(H)+":"+N(String(M).padStart(2,"0"))+" "+ap};
 
 function place(){
  const C=COUNTRIES[S.country]||COUNTRIES[0];
- if(C[1]===null){const lat=parseFloat(S.lat),lng=parseFloat(S.lng);const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
-  if(isFinite(lat)&&isFinite(lng)&&Math.abs(lat)<=66&&Math.abs(lng)<=180)return{name:"موقعك",lat,lng,zone};return null}
- const c=C[3][S.city]||C[3][0];
- return{name:c[0],lat:c[1],lng:c[2],zone:c[3]||C[1]};
+ if(S.country===CUSTOM){const lat=parseFloat(S.lat),lng=parseFloat(S.lng);const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
+  if(isFinite(lat)&&isFinite(lng)&&Math.abs(lat)<=66&&Math.abs(lng)<=180)return{name:t("yourLoc"),lat,lng,zone};return null}
+ const c=C[4][S.city]||C[4][0];
+ return{name:en()?c[1]:c[0],lat:c[2],lng:c[3],zone:c[4]||C[2]};
 }
 function dayTimes(p,date){
  const z=zoneParts(p.zone,date),tz=tzOffset(p.zone,date);
- const T=prayerTimes(z.y,z.m,z.d,p.lat,p.lng,tz,METHODS[S.method],+S.asr);
- const base=Date.UTC(z.y,z.m-1,z.d);const at={};for(const k in T)at[k]=base+(T[k]-tz)*3600000;
- return{T,at};
+ const P=prayerTimes(z.y,z.m,z.d,p.lat,p.lng,tz,METHODS[S.method]||METHODS.mwl,+S.asr);
+ const base=Date.UTC(z.y,z.m-1,z.d);const at={};for(const k in P)at[k]=base+(P[k]-tz)*3600000;
+ return{P,at};
 }
 let cur=null;
+function renderDates(){
+ const now=new Date(),lc=en()?"en-GB":"ar-EG";
+ try{$("dates").textContent=new Intl.DateTimeFormat(lc+"-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now)+" · "+new Intl.DateTimeFormat(lc,{weekday:"long",day:"numeric",month:"long"}).format(now)}
+ catch(e){$("dates").textContent=now.toLocaleDateString(lc)}
+}
 function renderTimes(){
- const p=place();const now=new Date();
- $("dates").textContent=(()=>{try{return new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now)+" · "+new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long"}).format(now)}catch(e){return now.toLocaleDateString("ar-EG")}})();
- if(!p){$("times").innerHTML="";$("nextName").textContent="اكتب الإحداثيات";$("countdown").textContent="--:--:--";cur=null;renderQibla(null);return}
+ renderDates();
+ const p=place(),now=new Date();
+ if(!p){$("times").innerHTML="";$("nextLab").textContent="";$("nextName").textContent=t("enterCoords");$("countdown").textContent="";cur=null;renderQibla(null);return}
  const today=dayTimes(p,now);
- const order=["fajr","dhuhr","asr","maghrib","isha"];
- let nk=order.find(k=>today.at[k]>now.getTime()),nat,nh;
- if(nk){nat=today.at[nk];nh=today.T[nk]}else{nk="fajr";const tm=dayTimes(p,new Date(now.getTime()+86400000));nat=tm.at.fajr;nh=tm.T.fajr}
+ let nk=P5.find(k=>today.at[k]>now.getTime()),nat,nh;
+ if(nk){nat=today.at[nk];nh=today.P[nk]}else{nk="fajr";const tm=dayTimes(p,new Date(now.getTime()+86400000));nat=tm.at.fajr;nh=tm.P.fajr}
  cur={nk,nat,p,at:today.at,day:today.at.fajr};
- $("times").innerHTML=Object.keys(PNAMES).map(k=>`<li class="${k===nk?"now":""}"><span>${PNAMES[k]}</span><b>${fmt(today.T[k])}</b></li>`).join("");
- $("nextLab").textContent="الصلاة القادمة في "+p.name;
- $("nextName").textContent=PNAMES[nk]+" "+fmt(nh);
+ $("times").innerHTML=PKEYS.map(k=>`<li class="${k===nk?"now":""}"><span>${esc(t("p")[k])}</span><b>${fmt(today.P[k])}</b></li>`).join("");
+ $("nextLab").textContent=t("nextIn",{c:p.name});
+ $("nextName").textContent=t("p")[nk]+" "+fmt(nh);
  renderQibla(p);tick();
 }
 function tick(){
  if(!cur)return;checkAdhan();const s=Math.ceil((cur.nat-Date.now())/1000);
  if(s<=0){cur=null;setTimeout(renderTimes,1200);return}
  const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
- $("countdown").innerHTML="<small>باقي على الأذان</small><bdi dir=\"ltr\">"+AR((h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0"))+"</bdi>";
+ $("countdown").innerHTML=`<small>${esc(t("left"))}</small><bdi dir="ltr">${N((h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0"))}</bdi>`;
 }
 function renderQibla(p){
+ ["cN","cS","cE","cW"].forEach((id,i)=>$(id).textContent=t("compass")[i]);
  if(!p){$("qDeg").textContent="—";$("qTxt").textContent="";return}
  const f=d2r(p.lat),l=d2r(p.lng),fk=d2r(21.4225),lk=d2r(39.8262);
  const b=fix(r2d(Math.atan2(Math.sin(lk-l),Math.cos(f)*Math.tan(fk)-Math.sin(f)*Math.cos(lk-l))),360);
  const dist=6371*2*Math.asin(Math.sqrt(Math.sin((fk-f)/2)**2+Math.cos(f)*Math.cos(fk)*Math.sin((lk-l)/2)**2));
  $("needle").setAttribute("transform",`rotate(${b.toFixed(1)} 60 60)`);
- $("qDeg").textContent=AR(Math.round(b))+"°";
- $("qTxt").textContent=`من الشمال في اتجاه عقارب الساعة. المسافة لمكة حوالي ${AR(Math.round(dist).toLocaleString("en-US"))} كم. وجّه أعلى الموبايل للشمال باستخدام البوصلة.`;
+ $("qDeg").textContent=N(Math.round(b))+"°";
+ $("qTxt").textContent=t("qiblaTxt",{d:N(Math.round(dist).toLocaleString("en-US"))});
 }
 
-/* ---------- القرآن ---------- */
+/* ================= القرآن / Quran ================= */
 const CDN="https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/";
+const qUrl = n=>CDN+(en()?"en/":"")+n+".json";
 const cache={};
 async function getSurah(n){
- if(cache[n])return cache[n];
+ const k=(en()?"en":"ar")+n;if(cache[k])return cache[k];
  let data=null;
- try{const r=await fetch(CDN+n+".json");if(r.ok)data=await r.json()}catch(e){}
- if(!data){try{const m=await import(CDN+n+".json/+esm");data=m.default}catch(e){}}
- if(data&&data.verses)cache[n]=data.verses.map(v=>v.text);
- return cache[n]||null;
+ try{const r=await fetch(qUrl(n));if(r.ok)data=await r.json()}catch(e){}
+ if(!data){try{const m=await import(qUrl(n)+"/+esm");data=m.default}catch(e){}}
+ if(data&&data.verses)cache[k]=data.verses.map(v=>({a:v.text,e:v.translation||""}));
+ return cache[k]||null;
 }
 function renderList(q){
- q=(q||"").trim();const qa=q.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
- const norm=s=>s.replace(/[أإآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
- $("slist").innerHTML=SURAHS.map((s,i)=>[s,i+1]).filter(([s,n])=>!q||String(n)===qa||norm(s[0]).includes(norm(q))).map(([s,n])=>
-  `<button class="sbtn" data-s="${n}"><span class="n">${AR(n)}</span><span><b>${esc(s[0])}</b><small>${s[2]?"مكية":"مدنية"} · ${AR(s[1])} آية</small></span></button>`).join("")||`<p class="sub">مافيش سورة بالاسم ده.</p>`;
+ q=(q||"").trim();const qa=fromAr(q);
+ const norm=s=>s.toLowerCase().replace(/[أإآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^a-z0-9\u0600-\u06ff]/g,"");
+ const nq=norm(q);
+ const list=SURAHS.map((s,i)=>[s,i+1]).filter(([s,n])=>!q||String(n)===qa||norm(s[0]).includes(nq)||norm(s[3]).includes(nq)||norm(s[4]).includes(nq));
+ $("slist").innerHTML=list.map(([s,n])=>en()
+  ?`<button class="sbtn" data-s="${n}"><span class="n">${n}</span><span><b class="lat">${esc(s[3])} <span class="arn" lang="ar">${esc(s[0])}</span></b><small>${esc(s[4])} · ${s[1]} verses</small></span></button>`
+  :`<button class="sbtn" data-s="${n}"><span class="n">${AR(n)}</span><span><b>${esc(s[0])}</b><small>${s[2]?"مكية":"مدنية"} · ${AR(s[1])} آية</small></span></button>`).join("")||`<p class="sub">${esc(t("noSurah"))}</p>`;
 }
 let openN=0;
 async function openSurah(n,v){
@@ -635,243 +804,272 @@ async function openSurah(n,v){
  if(location.hash!=="#quran")location.hash="quran";
  $("qList").hidden=true;$("qRead").hidden=false;
  const s=SURAHS[n-1];
- $("rName").textContent="سورة "+s[0];
- $("rMeta").textContent=`${s[2]?"مكية":"مدنية"} · ${AR(s[1])} آية · ترتيبها ${AR(n)}`;
+ $("rName").textContent=en()?`${s[3]} — ${s[4]}`:"سورة "+s[0];
+ $("rMeta").textContent=`${s[2]?t("meccan"):t("medinan")} · ${t("verses",{n:N(s[1])})} · ${t("order",{n:N(n)})}`;
  $("rBasm").hidden=(n===1||n===9);
  syncPlay();$("qPrev").disabled=n===1;$("qNext").disabled=n===114;
- $("rAyat").innerHTML=`<p class="msg sub">جاري تحميل السورة…</p>`;
+ $("rAyat").className="ayat"+(en()?" en":"");
+ $("rAyat").innerHTML=`<p class="msg sub">${esc(t("loading"))}</p>`;
  window.scrollTo({top:0});
  const vs=await getSurah(n);
  if(openN!==n)return;
- if(!vs){$("rAyat").innerHTML=`<div class="msg"><p>مقدرناش نحمّل نص السورة دلوقتي. اتأكد إن النت شغال وجرّب تاني.</p><div class="row" style="justify-content:center"><button class="btn pri" id="retry">حاول تاني</button><a class="btn" href="https://quran.com/${n}" target="_blank" rel="noopener">اقرأها على quran.com</a></div></div>`;
+ if(!vs){$("rAyat").innerHTML=`<div class="msg"><p>${esc(t("loadFail"))}</p><div class="row" style="justify-content:center"><button class="btn pri" id="retry">${esc(t("retry"))}</button><a class="btn" href="https://quran.com/${n}" target="_blank" rel="noopener">${esc(t("readOn"))}</a></div></div>`;
   $("retry").onclick=()=>openSurah(n,v);return}
- $("rAyat").innerHTML=vs.map((t,i)=>`<span class="aya${S.bm&&S.bm[0]===n&&S.bm[1]===i+1?" bm":""}" id="a${i+1}" data-v="${i+1}">${esc(t)} <span class="num">﴿${AR(i+1)}﴾</span></span> `).join("");
+ const bm=i=>S.bm&&S.bm[0]===n&&S.bm[1]===i+1?" bm":"";
+ $("rAyat").innerHTML=en()
+  ?vs.map((x,i)=>`<div class="aya vb${bm(i)}" id="a${i+1}" data-v="${i+1}"><div class="ar" dir="rtl" lang="ar">${esc(x.a)} <span class="num">﴿${AR(i+1)}﴾</span></div><p class="tr"><b>${i+1}.</b> ${esc(x.e)}</p></div>`).join("")
+  :vs.map((x,i)=>`<span class="aya${bm(i)}" id="a${i+1}" data-v="${i+1}">${esc(x.a)} <span class="num">﴿${AR(i+1)}﴾</span></span> `).join("");
  if(v){const el=$("a"+v);if(el){el.classList.add("hl");el.scrollIntoView({block:"center"});setTimeout(()=>el.classList.remove("hl"),2600)}}
 }
 function setFont(){document.documentElement.style.setProperty("--qs",S.fs+"px")}
 function renderLast(){
- if(S.bm){const s=SURAHS[S.bm[0]-1];$("lastRead").textContent=`آخر قراءة: سورة ${s[0]}، الآية ${AR(S.bm[1])}`;$("goLast").textContent="كمّل القراءة"}
- else $("goLast").textContent="افتح المصحف";
+ $("lastRead").textContent=S.bm?t("lastRead",{s:sName(S.bm[0]),v:N(S.bm[1])}):t("noBm");
+ $("goLast").textContent=S.bm?t("cont"):t("openQ");
 }
 
-/* ---------- الأذكار ---------- */
+/* ================= الأذكار / Adhkar ================= */
+const evening = ()=>{const h=new Date().getHours();return h>=15||h<3};
 function renderDkSeg(){
- $("dkSeg").innerHTML=Object.entries(ADHKAR).map(([k,o])=>`<button data-k="${k}" aria-pressed="${k===S.dkTab}">أذكار ${o.n}</button>`).join("");
+ $("dkSeg").setAttribute("aria-label",t("adhkarTitle"));
+ $("dkSeg").innerHTML=Object.keys(ADHKAR).map(k=>`<button data-k="${k}" aria-pressed="${k===S.dkTab}">${esc(t("dkSeg",{x:t("dk")[k]}))}</button>`).join("");
 }
 function renderDk(){
- const L=ADHKAR[S.dkTab].l,st=S.dk[S.dkTab]||(S.dk[S.dkTab]={});
+ const list=ADHKAR[S.dkTab],st=S.dk[S.dkTab]||(S.dk[S.dkTab]={});
  let done=0;
- $("dkList").innerHTML=L.map((it,i)=>{const [t,c,src,link]=it;const left=st[i]==null?c:st[i];if(left===0)done++;
-  return `<div class="dkc${left===0?" done":""}" data-i="${i}" role="button" tabindex="0" aria-label="${esc(t)} — باقي ${left}">
-   <div class="t">${esc(t)}</div>
-   <div class="meta"><span class="src">${esc(src||"")}</span><span class="row">${link?`<button class="btn" data-open="${link[0]},${link[1]}">اقرأها من المصحف</button>`:""}<span class="cnt">${left===0?"تم ✓":AR(left)}</span></span></div></div>`}).join("");
- $("dkProg").textContent=`خلّصت ${AR(done)} من ${AR(L.length)}`;
+ $("dkList").innerHTML=list.map((it,i)=>{const left=st[i]==null?it.c:st[i];if(left===0)done++;
+  return `<div class="dkc${left===0?" done":""}" data-i="${i}" role="button" tabindex="0" aria-label="${esc((en()?it.e:it.a)+" — "+t("remaining",{n:left}))}">
+   <div class="t" dir="rtl" lang="ar">${esc(it.a)}</div>${en()?`<p class="tr">${esc(it.e)}</p>`:""}
+   <div class="meta"><span class="src">${esc(src(it.s))}</span><span class="row">${it.l?`<button class="btn" data-open="${it.l[0]},${it.l[1]}">${esc(t("readQ"))}</button>`:""}<span class="cnt">${left===0?esc(t("done")):N(left)}</span></span></div></div>`}).join("");
+ $("dkProg").textContent=t("dkProg",{d:N(done),n:N(list.length)});
 }
 function dkTap(i){
- const L=ADHKAR[S.dkTab].l,st=S.dk[S.dkTab]||(S.dk[S.dkTab]={});
- const left=st[i]==null?L[i][1]:st[i];if(left===0)return;
+ const list=ADHKAR[S.dkTab],st=S.dk[S.dkTab]||(S.dk[S.dkTab]={});
+ const left=st[i]==null?list[i].c:st[i];if(left===0)return;
  st[i]=left-1;buzz(st[i]===0?40:12);save();renderDk();
  const el=document.querySelector(`.dkc[data-i="${i}"]`);if(el)el.focus({preventScroll:true});
 }
-const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
-/* ---------- السبحة ---------- */
+/* ================= السبحة / Tasbeeh ================= */
 function renderT(){
- const t=S.t;$("tZk").textContent=TASBEEH[t.sel]||TASBEEH[0];
- $("tCount").textContent=AR(t.count);
- $("tOf").textContent=+t.target?"من "+AR(t.target):"بدون حد";
- $("tBar").style.width=+t.target?Math.min(100,t.count/t.target*100)+"%":"0";
- $("tTotal").textContent="إجمالي تسبيحك: "+AR(t.total.toLocaleString("en-US"));
- $("tSel").value=t.sel;$("tTarget").value=t.target;
+ const s=S.t,z=TASBEEH[s.sel]||TASBEEH[0];
+ $("tZk").textContent=z[0];$("tZkE").textContent=en()?z[1]:"";$("tZkE").hidden=!en();
+ $("tCount").textContent=N(s.count);
+ $("tOf").textContent=+s.target?t("of",{n:N(s.target)}):t("noLimit");
+ $("tBar").style.width=+s.target?Math.min(100,s.count/s.target*100)+"%":"0";
+ $("tTotal").textContent=t("total",{n:N(s.total.toLocaleString("en-US"))});
+ $("tSel").value=s.sel;$("tTarget").value=s.target;
 }
 
-/* ---------- الأدعية ---------- */
+/* ================= الأدعية / Duas ================= */
 let duTab="quran";
 function renderDu(){
  let items;
- if(duTab==="hadith")items=HADITH.map(([t,s])=>({t,s}));
- else items=DUAS[duTab].map(([t,s,n,v])=>({t,s,n,v}));
- $("duList").innerHTML=items.map((o,i)=>`<div class="card"><p class="hadith">${esc(o.t)}</p><div class="row" style="justify-content:space-between"><span class="src">${esc(o.s)}</span><span class="row">${o.n?`<button class="btn" data-open="${o.n},${o.v}">في المصحف</button>`:""}<button class="btn" data-copy="${i}">نسخ</button></span></div></div>`).join("");
+ if(duTab==="hadith")items=HADITH.map(([a,e,s])=>({a,e,s:src(SRC[s])}));
+ else if(duTab==="quran")items=DUAS.quran.map(([a,e,s,v,v2])=>({a,e,s:ref(s,v,v2),n:s,v}));
+ else items=DUAS.sunnah.map(([a,e,s])=>({a,e,s:src(SRC[s])}));
+ $("duList").innerHTML=items.map((o,i)=>`<div class="card"><p class="hadith" dir="rtl" lang="ar">${esc(o.a)}</p>${en()?`<p class="tr">${esc(o.e)}</p>`:""}<div class="row" style="justify-content:space-between"><span class="src">${esc(o.s)}</span><span class="row">${o.n?`<button class="btn" data-open="${o.n},${o.v}">${esc(t("inQ"))}</button>`:""}<button class="btn" data-copy="${i}">${esc(t("copy"))}</button></span></div></div>`).join("");
  renderDu.items=items;
 }
 
-/* ---------- القصص ---------- */
+/* ================= القصص / Stories ================= */
 function renderPr(){
- $("prList").innerHTML=PROPHETS.map(([n,t,story,lesson,refs])=>`<details class="pr"><summary><span class="ic">${esc(n.slice(0,1))}</span><span><b>${esc(n)}</b><small>${n.includes("ﷺ")?"":(n.includes(" و")?"عليهما السلام · ":"عليه السلام · ")}${esc(t)}</small></span><svg class="ch" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></summary>
- <div class="bd"><p>${esc(story)}</p><div class="lesson"><b>العبرة: </b>${esc(lesson)}</div><div class="chips">${refs.map(([l,s,v])=>`<button data-open="${s},${v}">${esc(l)}</button>`).join("")}</div></div></details>`).join("");
+ const E=en();
+ $("prList").innerHTML=PROPHETS.map(p=>{const name=E?p[1]:p[0],title=E?p[3]:p[2],story=E?p[5]:p[4],lesson=E?p[7]:p[6];
+  const hon=p[0].includes("ﷺ")?"":(p[0].includes(" و")?t("pbut"):t("pbuh"))+" · ";
+  return `<details class="pr"><summary><span class="ic">${esc(p[0].slice(0,1))}</span><span><b>${esc(name)}</b><small>${esc(hon+title)}</small></span><svg class="ch" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></summary>
+ <div class="bd"><p>${esc(story)}</p><div class="lesson"><b>${esc(t("lesson"))}</b>${esc(lesson)}</div><div class="chips">${p[8].map(([s,v])=>`<button data-open="${s},${v}">${esc(chip(s,v))}</button>`).join("")}</div></div></details>`}).join("");
 }
 
-/* ---------- التلاوة ---------- */
-const RECITERS=[
- ["مشاري العفاسي",["https://server8.mp3quran.net/afs/"],"ar.alafasy"],
- ["عبد الباسط عبد الصمد (مرتل)",["https://server7.mp3quran.net/basit/"],"ar.abdulbasitmurattal"],
- ["محمد صديق المنشاوي (مرتل)",["https://server10.mp3quran.net/minsh/"],"ar.minshawi"],
- ["محمود خليل الحصري",["https://server13.mp3quran.net/husr/"],"ar.husary"],
- ["ماهر المعيقلي",["https://server12.mp3quran.net/maher/"],"ar.mahermuaiqly"],
- ["عبد الرحمن السديس",["https://server11.mp3quran.net/sds/"],"ar.abdurrahmaansudais"]
-];
-const srcs=(r,n)=>{const R=RECITERS[r]||RECITERS[0],p=String(n).padStart(3,"0");return[...R[1].map(b=>b+p+".mp3"),...[128,64,192].map(k=>`https://cdn.islamic.network/quran/audio-surah/${k}/${R[2]}/${n}.mp3`)]};
+/* ================= التلاوة / Recitation ================= */
+const recName = i=>{const r=RECITERS[i]||RECITERS[0];return en()?r[1]:r[0]};
+const srcs=(r,n)=>{const R=RECITERS[r]||RECITERS[0],p=String(n).padStart(3,"0");return[...R[2].map(b=>b+p+".mp3"),...[128,64,192].map(k=>`https://cdn.islamic.network/quran/audio-surah/${k}/${R[3]}/${n}.mp3`)]};
 const au=new Audio();au.preload="none";
-let play={n:0,list:[],i:0};
+let play={n:0,list:[],i:0,fail:false};
 function playSurah(n){
  play={n,list:srcs(S.rec,n),i:0,fail:false};au.src=play.list[0];
  $("mini").hidden=false;document.body.classList.add("playing");
- $("mName").textContent="سورة "+SURAHS[n-1][0];$("mInfo").textContent=RECITERS[S.rec][0]+" · جاري التحميل…";
+ $("mName").textContent=en()?SURAHS[n-1][3]:"سورة "+SURAHS[n-1][0];$("mInfo").textContent=recName(S.rec)+" · "+t("aLoading");
  au.play().catch(()=>{});syncPlay();
 }
-au.addEventListener("error",()=>{if(!play.n||play.fail)return;play.i++;if(play.i<play.list.length){au.src=play.list[play.i];au.play().catch(()=>{})}else{play.fail=true;au.removeAttribute("src");$("mInfo").textContent="مقدرناش نشغّل التلاوة هنا. اتأكد من النت أو جرّب قارئ تاني.";syncPlay()}});
-au.addEventListener("playing",()=>{$("mInfo").textContent=RECITERS[S.rec][0];syncPlay()});
+au.addEventListener("error",()=>{if(!play.n||play.fail)return;play.i++;if(play.i<play.list.length){au.src=play.list[play.i];au.play().catch(()=>{})}else{play.fail=true;au.removeAttribute("src");$("mInfo").textContent=t("aFail");syncPlay()}});
+au.addEventListener("playing",()=>{$("mInfo").textContent=recName(S.rec);syncPlay()});
 au.addEventListener("pause",syncPlay);
 au.addEventListener("timeupdate",()=>{if(au.duration)$("mSeek").value=Math.round(au.currentTime/au.duration*1000)});
 au.addEventListener("ended",()=>{if(S.auto&&play.n<114){playSurah(play.n+1);if(openN)openSurah(play.n)}});
-function syncPlay(){const on=!play.fail&&!au.paused&&!au.ended;$("mPlay").textContent=on?"❚❚":"▶";$("playBtn").textContent=(on&&play.n===openN)?"❚❚ إيقاف مؤقت":"▶ استمع للسورة"}
+function syncPlay(){const on=!play.fail&&!au.paused&&!au.ended;$("mPlay").textContent=on?"❚❚":"▶";$("playBtn").textContent=(on&&play.n===openN)?t("pause"):t("listen")}
 
-/* ---------- تنبيه الأذان ---------- */
+/* ================= تنبيه الأذان / Adhan alerts ================= */
 let actx=null,adAudio=null;
 function chime(){
  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume();
-  [[659.25,0],[783.99,.55],[987.77,1.1],[783.99,1.9],[659.25,2.45]].forEach(([f,t])=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;
-   const s0=actx.currentTime+t;g.gain.setValueAtTime(0,s0);g.gain.linearRampToValueAtTime(.25,s0+.04);g.gain.exponentialRampToValueAtTime(.001,s0+1.6);o.connect(g);g.connect(actx.destination);o.start(s0);o.stop(s0+1.7)})}catch(e){}
+  [[659.25,0],[783.99,.55],[987.77,1.1],[783.99,1.9],[659.25,2.45]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;
+   const s0=actx.currentTime+d;g.gain.setValueAtTime(0,s0);g.gain.linearRampToValueAtTime(.25,s0+.04);g.gain.exponentialRampToValueAtTime(.001,s0+1.6);o.connect(g);g.connect(actx.destination);o.start(s0);o.stop(s0+1.7)})}catch(e){}
 }
+function stopSound(){if(adAudio){adAudio.pause();adAudio=null}}
 function adhanSound(){
  stopSound();adAudio=new Audio("adhan.mp3");
  adAudio.addEventListener("error",()=>{adAudio=null;chime()},{once:true});
  adAudio.play().catch(()=>{if(adAudio){adAudio=null;chime()}});
 }
-function stopSound(){if(adAudio){adAudio.pause();adAudio=null}}
 async function notify(title,body){
  try{if(!("Notification" in window)||Notification.permission!=="granted")return;
   const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
-  const opt={body,icon:"icon-192.png",badge:"icon-192.png",tag:"adhan",renotify:true,dir:"rtl",lang:"ar"};
+  const opt={body,icon:"icon-192.png",badge:"icon-192.png",tag:"adhan",renotify:true,dir:en()?"ltr":"rtl",lang:S.lang};
   if(reg&&reg.showNotification)await reg.showNotification(title,opt);else new Notification(title,opt)}catch(e){}
 }
 function fireAdhan(k,pre){
- const title=pre?`باقي ${AR(pre)} دقايق على أذان ${PNAMES[k]}`:`حان الآن موعد أذان ${PNAMES[k]}`;
- const body=cur?`حسب توقيت ${cur.p.name}`:"";
+ const pn=t("p")[k];
+ const title=pre?t("alPre",{m:N(pre),p:pn}):t("alNow",{p:pn});
+ const body=cur?t("byTime",{c:cur.p.name}):"";
  $("alTxt").textContent=title;$("alarm").hidden=false;
  if(pre)chime();else adhanSound();
  notify(title,body);buzz([200,100,200]);
 }
 function checkAdhan(){
  const A=S.ad;if(!A.on||!cur||!cur.at)return;const now=Date.now(),day=new Date(cur.day).toISOString().slice(0,10);
- for(const k of ["fajr","dhuhr","asr","maghrib","isha"]){if(!A.p[k])continue;
-  for(const pre of A.pre?[+A.pre,0]:[0]){const t=cur.at[k]-pre*60000,key=day+k+pre;
-   if(now>=t&&now-t<90000&&!A.fired[key]){A.fired[key]=1;
+ for(const k of P5){if(!A.p[k])continue;
+  for(const pre of A.pre?[+A.pre,0]:[0]){const at=cur.at[k]-pre*60000,key=day+k+pre;
+   if(now>=at&&now-at<90000&&!A.fired[key]){A.fired[key]=1;
     const keys=Object.keys(A.fired);if(keys.length>40)keys.slice(0,keys.length-40).forEach(x=>delete A.fired[x]);
     save();fireAdhan(k,pre)}}}
 }
 function renderAd(){
  const A=S.ad;
- $("adPr").innerHTML=["fajr","dhuhr","asr","maghrib","isha"].map(k=>`<button data-p="${k}" aria-pressed="${!!A.p[k]}">${PNAMES[k]}</button>`).join("");
+ $("adPr").innerHTML=P5.map(k=>`<button data-p="${k}" aria-pressed="${!!A.p[k]}">${esc(t("p")[k])}</button>`).join("");
  $("adPre").value=A.pre;
  let perm="";try{perm="Notification" in window?Notification.permission:"x"}catch(e){perm="x"}
- $("adOn").textContent=A.on?"إيقاف التنبيه":"فعّل التنبيه";
- $("adStatus").textContent=!A.on?"فعّل التنبيه عشان يجيلك إشعار وصوت وقت كل صلاة.":
-  perm==="granted"?"التنبيه شغّال ✓ هيجيلك إشعار وصوت وقت الصلوات المختارة طول ما الأبلكيشن مفتوح أو شغّال في الخلفية.":
-  "التنبيه شغّال جوه الأبلكيشن بس، لأن الإشعارات مش مسموحة. ثبّت التطبيق واسمح بالإشعارات من إعدادات الموبايل.";
+ $("adOn").textContent=A.on?t("adDisable"):t("adEnable");
+ $("adStatus").textContent=!A.on?t("adOffTxt"):perm==="granted"?t("adGranted"):t("adNoPerm");
 }
 
-/* ---------- التثبيت والعمل بدون نت ---------- */
+/* ================= التثبيت / Install & offline ================= */
 let deferredPrompt=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").classList.add("on")});
-addEventListener("appinstalled",()=>{$("installBtn").classList.remove("on");toast("اتثبّت التطبيق ✓")});
+addEventListener("appinstalled",()=>{$("installBtn").classList.remove("on");toast(t("installed"))});
+async function offState(){
+ try{if(!("caches" in window)||!navigator.serviceWorker||!navigator.serviceWorker.controller&&!(await navigator.serviceWorker.getRegistration()))return;
+  $("offRow").hidden=false;
+  const c=await caches.open("maan-quran"),ks=await c.keys(),pre=CDN+(en()?"en/":"");
+  const have=ks.filter(r=>r.url.startsWith(pre)&&/\/\d+\.json$/.test(r.url.slice(pre.length-1))).length;
+  const full=have>=114;$("offTxt").textContent=full?t("offDone"):t("offTxt");$("offBtn").hidden=full;$("offBtn").textContent=t("offBtn");
+ }catch(e){}
+}
 async function setupSW(){
  try{if(!("serviceWorker" in navigator)||!/^https?:/.test(location.protocol))return;
-  await navigator.serviceWorker.register("sw.js");
-  if("caches" in window){$("offRow").hidden=false;
-   const c=await caches.open("maan-quran"),ks=await c.keys();if(ks.length>=114){$("offTxt").textContent="المصحف كله محفوظ على جهازك ✓";$("offBtn").hidden=true}}
+  await navigator.serviceWorker.register("sw.js");offState();
  }catch(e){}
 }
 async function downloadAll(){
  const b=$("offBtn");b.disabled=true;let ok=0;
- for(let n=1;n<=114;n++){try{const r=await fetch(CDN+n+".json");if(r.ok)ok++}catch(e){}b.textContent=`جاري الحفظ ${AR(n)} / ١١٤`}
+ for(let n=1;n<=114;n++){try{const r=await fetch(qUrl(n));if(r.ok)ok++}catch(e){}b.textContent=t("offSaving",{n:N(n)})}
  b.disabled=false;
- if(ok===114){$("offTxt").textContent="المصحف كله محفوظ على جهازك ✓";b.hidden=true}else{b.textContent="كمّل الحفظ";$("offTxt").textContent=`اتحفظ ${AR(ok)} سورة. اتأكد من النت وكمّل.`}
+ if(ok===114){$("offTxt").textContent=t("offDone");b.hidden=true}else{b.textContent=t("offMore");$("offTxt").textContent=t("offPart",{n:N(ok)})}
 }
 
-/* ---------- التنقل ---------- */
+/* ================= اللغة / Language ================= */
+function fillSelects(){
+ const E=en();
+ $("country").innerHTML=COUNTRIES.map((c,i)=>`<option value="${i}">${esc(i===CUSTOM?t("other"):(E?c[1]:c[0]))}</option>`).join("");
+ $("country").value=S.country;
+ const C=COUNTRIES[S.country];
+ $("city").innerHTML=C[4].map((c,i)=>`<option value="${i}">${esc(E?c[1]:c[0])}</option>`).join("");
+ $("city").hidden=!C[4].length;$("city").value=S.city;$("customBox").classList.toggle("on",S.country===CUSTOM);
+ $("method").innerHTML=Object.keys(METHODS).map(k=>`<option value="${k}">${esc(t("m")[k])}</option>`).join("");$("method").value=S.method;
+ $("asr").innerHTML=t("asr").map((x,i)=>`<option value="${i+1}">${esc(x)}</option>`).join("");$("asr").value=S.asr;
+ $("adPre").innerHTML=[0,5,10,15,20].map(n=>`<option value="${n}">${esc(n?t("pre",{n:N(n)}):t("preNo"))}</option>`).join("");$("adPre").value=S.ad.pre;
+ $("tSel").innerHTML=TASBEEH.map((z,i)=>`<option value="${i}">${esc(E?z[1].split(" — ")[0]:z[0])}</option>`).join("");
+ $("tTarget").innerHTML=[33,100,1000,0].map(n=>`<option value="${n}">${esc(n?t("times",{n:N(n)}):t("noLimit"))}</option>`).join("");
+ $("reciter").innerHTML=RECITERS.map((r,i)=>`<option value="${i}">${esc(E?r[1]:r[0])}</option>`).join("");$("reciter").value=S.rec;
+}
+let hd=null;
+function applyLang(){
+ const E=en(),root=document.documentElement;
+ root.lang=S.lang;root.dir=E?"ltr":"rtl";document.title=t("brand");
+ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+ document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
+ document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.ta)));
+ document.querySelector("nav.tab").setAttribute("aria-label",E?"Sections":"الأقسام");
+ $("langBtn").textContent=E?"العربية":"English";$("langBtn").lang=E?"ar":"en";
+ $("fMinus").textContent=E?"A−":"أ−";$("fPlus").textContent=E?"A+":"أ+";
+ fillSelects();
+ const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000);
+ hd=HADITH[doy%HADITH.length];$("hDay").textContent=hd[0];$("hDayE").textContent=E?hd[1]:"";$("hDayE").hidden=!E;$("hSrc").textContent=src(SRC[hd[2]]);
+ $("goAdhkar").textContent=t("dkBtn",{x:t("dk")[evening()?"evening":"morning"]});
+ renderTimes();renderList($("qSearch").value);renderDkSeg();renderDk();renderT();renderDu();renderPr();renderAd();renderLast();syncPlay();offState();
+ if(openN&&!$("qRead").hidden)openSurah(openN);
+ if(play.n){$("mName").textContent=E?SURAHS[play.n-1][3]:"سورة "+SURAHS[play.n-1][0];if(!play.fail)$("mInfo").textContent=recName(S.rec)}
+}
+
+/* ================= التنقل / Routing ================= */
 const VIEWS=["home","quran","adhkar","duas","prophets"];
 function route(){
  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"home";
  VIEWS.forEach(k=>$("v-"+k).classList.toggle("on",k===v));
  document.querySelectorAll("nav.tab a").forEach(a=>{const on=a.dataset.v===v;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
- if(v!=="quran"){$("qList").hidden=false;$("qRead").hidden=true}
+ if(v!=="quran"){$("qList").hidden=false;$("qRead").hidden=true;openN=0}
 }
 
-/* ---------- تشغيل ---------- */
+/* ================= تشغيل / Start ================= */
 function start(hotData){
  load(hotData&&hotData.S);
- $("country").innerHTML=COUNTRIES.map((c,i)=>`<option value="${i}">${esc(c[0])}</option>`).join("");
- const fillCities=()=>{const C=COUNTRIES[S.country];$("city").innerHTML=C[3].map((c,i)=>`<option value="${i}">${esc(c[0])}</option>`).join("");$("city").hidden=!C[3].length;$("city").value=S.city;$("customBox").classList.toggle("on",C[1]===null)};
  if(!COUNTRIES[S.country])S.country=0;
- $("country").value=S.country;fillCities();$("method").value=S.method;$("asr").value=S.asr;$("lat").value=S.lat;$("lng").value=S.lng;
- $("tSel").innerHTML=TASBEEH.map((z,i)=>`<option value="${i}">${esc(z)}</option>`).join("");
- const h=new Date().getHours();if(!S.dkSet){S.dkTab=h>=15||h<3?"evening":"morning"}
- $("dkWhen").textContent=h>=15||h<3?"المساء":"الصباح";
- const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000);
- const hd=HADITH[doy%HADITH.length];$("hDay").textContent=hd[0];$("hSrc").textContent=hd[1];
- $("hCopy").onclick=()=>copy(hd[0]+" — "+hd[1]);
+ if(!S.dkSet)S.dkTab=evening()?"evening":"morning";
+ $("lat").value=S.lat;$("lng").value=S.lng;
 
- $("country").onchange=e=>{S.country=+e.target.value;S.city=0;S.method=COUNTRIES[S.country][2];$("method").value=S.method;fillCities();save();renderTimes()};
+ $("langBtn").onclick=()=>{S.lang=en()?"ar":"en";save();applyLang()};
+ $("hCopy").onclick=()=>copy(hd[0]+(en()?"\n"+hd[1]:"")+" — "+src(SRC[hd[2]]));
+ $("country").onchange=e=>{S.country=+e.target.value;S.city=0;S.method=COUNTRIES[S.country][3];fillSelects();save();renderTimes()};
  $("city").onchange=e=>{S.city=+e.target.value;save();renderTimes()};
  $("method").onchange=e=>{S.method=e.target.value;save();renderTimes()};
  $("asr").onchange=e=>{S.asr=+e.target.value;save();renderTimes()};
- const ll=()=>{S.lat=$("lat").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));S.lng=$("lng").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));save();renderTimes()};
+ const ll=()=>{S.lat=fromAr($("lat").value);S.lng=fromAr($("lng").value);save();renderTimes()};
  $("lat").oninput=ll;$("lng").oninput=ll;
 
- renderList("");
  $("qSearch").oninput=e=>renderList(e.target.value);
  $("slist").onclick=e=>{const b=e.target.closest("[data-s]");if(b)openSurah(+b.dataset.s)};
  $("qBack").onclick=()=>{$("qRead").hidden=true;$("qList").hidden=false;openN=0};
  $("qPrev").onclick=()=>openSurah(openN-1);$("qNext").onclick=()=>openSurah(openN+1);
  $("fPlus").onclick=()=>{S.fs=Math.min(46,S.fs+2);setFont();save()};
  $("fMinus").onclick=()=>{S.fs=Math.max(20,S.fs-2);setFont();save()};
- $("rAyat").onclick=e=>{const a=e.target.closest(".aya");if(!a)return;document.querySelectorAll(".aya.bm").forEach(x=>x.classList.remove("bm"));a.classList.add("bm");S.bm=[openN,+a.dataset.v];save();renderLast();toast(`اتحفظ مكانك: الآية ${AR(a.dataset.v)}`)};
+ $("rAyat").onclick=e=>{const a=e.target.closest(".aya");if(!a)return;document.querySelectorAll(".aya.bm").forEach(x=>x.classList.remove("bm"));a.classList.add("bm");S.bm=[openN,+a.dataset.v];save();renderLast();toast(t("saved",{v:N(a.dataset.v)}))};
  $("goLast").onclick=()=>S.bm?openSurah(S.bm[0],S.bm[1]):(location.hash="quran");
-
  document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;e.stopPropagation();const [n,v]=b.dataset.open.split(",").map(Number);openSurah(n,v)},true);
 
- renderDkSeg();renderDk();
  $("dkSeg").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;S.dkTab=b.dataset.k;S.dkSet=1;save();renderDkSeg();renderDk()};
  $("dkList").onclick=e=>{const c=e.target.closest(".dkc");if(c)dkTap(+c.dataset.i)};
  $("dkList").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest(".dkc");if(c){e.preventDefault();dkTap(+c.dataset.i)}}};
  $("dkReset").onclick=()=>{S.dk[S.dkTab]={};save();renderDk()};
- $("goAdhkar").onclick=()=>{S.dkTab=h>=15||h<3?"evening":"morning";renderDkSeg();renderDk()};
+ $("goAdhkar").onclick=()=>{S.dkTab=evening()?"evening":"morning";renderDkSeg();renderDk()};
 
- renderT();
- $("bead").onclick=()=>{const t=S.t;t.count++;t.total++;if(+t.target&&t.count>=+t.target){buzz([60,40,60]);toast("تقبّل الله ✓");t.count=+t.target}else buzz(10);
-  if(+t.target&&t.count>=+t.target){renderT();save();setTimeout(()=>{t.count=0;renderT();save()},900);return}renderT();save()};
+ $("bead").onclick=()=>{const s=S.t;s.count++;s.total++;
+  if(+s.target&&s.count>=+s.target){s.count=+s.target;buzz([60,40,60]);toast(t("accepted"));renderT();save();setTimeout(()=>{s.count=0;renderT();save()},900);return}
+  buzz(10);renderT();save()};
  $("tSel").onchange=e=>{S.t.sel=+e.target.value;S.t.count=0;renderT();save()};
  $("tTarget").onchange=e=>{S.t.target=+e.target.value;S.t.count=0;renderT();save()};
  $("tReset").onclick=()=>{S.t.count=0;renderT();save()};
 
- renderDu();
  $("duSeg").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;duTab=b.dataset.k;$("duSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDu()};
- $("duList").onclick=e=>{const b=e.target.closest("[data-copy]");if(b){const o=renderDu.items[+b.dataset.copy];copy(o.t+" — "+o.s)}};
+ $("duList").onclick=e=>{const b=e.target.closest("[data-copy]");if(b){const o=renderDu.items[+b.dataset.copy];copy(o.a+(en()?"\n"+o.e:"")+" — "+o.s)}};
 
- renderPr();
- $("reciter").innerHTML=RECITERS.map((r,i)=>`<option value="${i}">${esc(r[0])}</option>`).join("");$("reciter").value=S.rec;
  $("reciter").onchange=e=>{S.rec=+e.target.value;save();if(play.n&&!au.paused)playSurah(play.n)};
- $("playBtn").onclick=()=>{if(play.n===openN&&!au.paused){au.pause();return}if(play.n===openN&&au.src&&au.currentTime>0){au.play().catch(()=>{});return}playSurah(openN)};
- $("mPlay").onclick=()=>{if(au.paused)au.play().catch(()=>{});else au.pause()};
+ $("playBtn").onclick=()=>{if(play.n===openN&&!au.paused){au.pause();return}if(play.n===openN&&!play.fail&&au.src&&au.currentTime>0){au.play().catch(()=>{});return}playSurah(openN)};
+ $("mPlay").onclick=()=>{if(play.fail){playSurah(play.n);return}if(au.paused)au.play().catch(()=>{});else au.pause()};
  $("mClose").onclick=()=>{au.pause();play.n=0;$("mini").hidden=true;document.body.classList.remove("playing");syncPlay()};
  $("mSeek").oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
 
- renderAd();
  $("adPr").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;S.ad.p[b.dataset.p]=S.ad.p[b.dataset.p]?0:1;save();renderAd()};
  $("adPre").onchange=e=>{S.ad.pre=+e.target.value;save()};
  $("adOn").onclick=async()=>{
   if(S.ad.on){S.ad.on=0;save();renderAd();return}
   chime();
   try{if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission()}catch(e){}
-  S.ad.on=1;save();renderAd();toast("التنبيه اتفعّل ✓")};
+  S.ad.on=1;save();renderAd();toast(t("adOnToast"))};
  $("adTest").onclick=()=>fireAdhan(cur?cur.nk:"dhuhr",0);
  $("alStop").onclick=()=>{stopSound();$("alarm").hidden=true};
  $("installBtn").onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;$("installBtn").classList.remove("on")};
  $("offBtn").onclick=downloadAll;
- setupSW();
 
- setFont();renderLast();renderTimes();route();
+ setFont();applyLang();route();setupSW();
  addEventListener("hashchange",route);
  setInterval(tick,1000);
  setInterval(renderTimes,60000);
