@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>معًا في الجنة</title>
-<meta name="claude:search" content="تطبيق إسلامي بالعربي والإنجليزي اسمه معًا في الجنة (Together in Jannah): مواقيت الصلاة لكل الدول العربية مع العد التنازلي واتجاه القبلة وتنبيه الأذان، وقراءة القرآن الكريم مع الترجمة الإنجليزية والاستماع لتلاوات قرّاء مشهورين، وأذكار الصباح والمساء مع سبحة إلكترونية، وأدعية وأحاديث، وقصص الأنبياء. تصميم أخضر زمردي داكن مع ذهبي وقبة ومحراب، ويتثبّت على الموبايل ويعمل بدون إنترنت.">
+<meta name="claude:search" content="تطبيق إسلامي بالعربي والإنجليزي اسمه معًا في الجنة (Together in Jannah): مواقيت الصلاة لكل الدول العربية مع العد التنازلي واتجاه القبلة وتنبيه الأذان وتذكير صوتي قبل خروج وقت كل صلاة، وقراءة القرآن الكريم مع الترجمة الإنجليزية والاستماع لتلاوات قرّاء مشهورين، وأذكار الصباح والمساء مع سبحة إلكترونية، وأدعية وأحاديث، وقصص الأنبياء. تصميم أخضر زمردي داكن مع ذهبي وقبة ومحراب، ويتثبّت على الموبايل ويعمل بدون إنترنت.">
 <meta name="theme-color" content="#0d3b2c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -60,6 +60,7 @@ h3{font-size:19px;font-weight:700}
 .times li b{display:block;font-size:18px;color:#fff;font-variant-numeric:tabular-nums}
 .times li span{font-size:14px}
 .times li.now{background:var(--gold);color:#2a1d02}.times li.now b{color:#1d1400}
+
 .custom{display:none;gap:8px;flex-wrap:wrap;margin-top:8px}.custom.on{display:flex}
 .custom input{width:130px;background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;min-height:44px;padding:0 12px;color:#fff;font-size:16px}
 
@@ -299,6 +300,15 @@ footer a{color:inherit}
      <select id="adPre"></select>
     </label>
    </div>
+   <div class="card ad">
+    <h3 data-t="rmTitle"></h3>
+    <p class="sub" id="rmStatus"></p>
+    <div class="row" style="margin-top:8px"><button class="btn pri" id="rmOn"></button><button class="btn" id="rmTest" data-t="rmTest"></button></div>
+    <div class="pills" id="rmPr" role="group" data-ta="prayers"></div>
+    <label for="rmMin"><span data-t="rmBefore"></span>
+     <select id="rmMin"></select>
+    </label>
+   </div>
    <div class="card">
     <h3 data-t="wird">وردك اليوم</h3>
     <p class="sub" id="lastRead"></p>
@@ -435,6 +445,12 @@ const T = {
   footer:"معًا في الجنة · التلاوات من mp3quran.net و islamic.network · المواقيت محسوبة فلكيًا وممكن تختلف دقيقة أو اتنين عن تقويم بلدك الرسمي",privacy:"سياسة الخصوصية",
   navHome:"المواقيت",navQuran:"القرآن",navAdhkar:"الأذكار",navDuas:"الأدعية",navPr:"القصص",
   playPause:"تشغيل أو إيقاف مؤقت",seek:"مكان التشغيل",closePlayer:"قفل المشغل",stop:"إيقاف",
+  rmTitle:"تذكير «لسه ماصلتش؟»",rmEnable:"فعّل التذكير",rmDisable:"إيقاف التذكير",rmTest:"اسمع الرسالة",rmBefore:"قبل ما الوقت يخلص بـ",
+  rmOffTxt:"التذكير متوقف. فعّله عشان تسمع رسالة صوتية قبل ما وقت كل صلاة يخلص.",
+  rmOnTxt:"التذكير شغّال ✓ هتسمع رسالة صوتية قبل ما وقت كل صلاة يخلص، طول ما الأبلكيشن مفتوح أو شغّال في الخلفية.",
+  rmMsg:"لو لسه ماصلتش {p}، باقي {m} على {e}. معًا للجنة",rmSay:"لو لسه ما صلّيتش {p}، فاضل {m} على {e}. معًا للجنة.",
+  mw:{5:"خمس دقايق",10:"عشر دقايق",15:"ربع ساعة",20:"تلت ساعة",30:"نص ساعة"},
+  end:{fajr:"الشروق",dhuhr:"العصر",asr:"المغرب",maghrib:"العشاء",isha:"نص الليل"},
   alNow:"حان الآن موعد أذان {p}",alPre:"باقي {m} دقايق على أذان {p}",byTime:"حسب توقيت {c}",
   aLoading:"جاري التحميل…",aFail:"مقدرناش نشغّل التلاوة هنا. اتأكد من النت أو جرّب قارئ تاني.",yourLoc:"موقعك",am:"ص",pm:"م",
   p:{fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"},
@@ -468,6 +484,12 @@ const T = {
   footer:"Together in Jannah · Recitations from mp3quran.net and islamic.network · Prayer times are calculated astronomically and may differ by a minute or two from your official calendar",privacy:"Privacy policy",
   navHome:"Prayer",navQuran:"Quran",navAdhkar:"Adhkar",navDuas:"Duas",navPr:"Stories",
   playPause:"Play or pause",seek:"Playback position",closePlayer:"Close player",stop:"Stop",
+  rmTitle:"“Haven't prayed yet?” reminder",rmEnable:"Turn on reminder",rmDisable:"Turn off reminder",rmTest:"Play message",rmBefore:"Remind me before the time ends by",
+  rmOffTxt:"The reminder is off. Turn it on to hear a voice message before each prayer's time ends.",
+  rmOnTxt:"Reminder is on ✓ You'll hear a voice message before each prayer's time ends, while the app is open or running in the background.",
+  rmMsg:"If you haven't prayed {p} yet, {m} left until {e}. Together to Jannah",rmSay:"If you haven't prayed {p} yet, there are {m} left until {e}. Together to Jannah.",
+  mw:{5:"5 minutes",10:"10 minutes",15:"15 minutes",20:"20 minutes",30:"30 minutes"},
+  end:{fajr:"sunrise",dhuhr:"Asr",asr:"Maghrib",maghrib:"Isha",isha:"midnight"},
   alNow:"It's time for {p}",alPre:"{m} minutes until {p}",byTime:"Times for {c}",
   aLoading:"Loading…",aFail:"Couldn't play the recitation here. Check your connection or try another reciter.",yourLoc:"Your location",am:"AM",pm:"PM",
   p:{fajr:"Fajr",sunrise:"Sunrise",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"},
@@ -684,7 +706,7 @@ const $ = id=>document.getElementById(id);
 const AR = n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const fromAr = s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S = {v:2,lang:"",country:0,city:0,method:"egypt",asr:1,lat:"",lng:"",fs:28,bm:null,dk:{},dkTab:"morning",t:{sel:0,target:33,count:0,total:0},rec:0,auto:1,ad:{on:0,pre:0,p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1},fired:{}}};
+let S = {v:2,lang:"",country:0,city:0,method:"egypt",asr:1,lat:"",lng:"",fs:28,bm:null,dk:{},dkTab:"morning",t:{sel:0,target:33,count:0,total:0},rec:0,auto:1,ad:{on:0,pre:0,p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1},fired:{}},rm:{on:1,min:10,p:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1}}};
 const en = ()=>S.lang==="en";
 const L = ()=>T[S.lang]||T.ar;
 const N = n=>en()?String(n):AR(n);
@@ -700,7 +722,7 @@ const KEY = "maan-fil-janna";
 const save = ()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const load = d=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}o=o||d;
  if(o&&typeof o==="object"&&o.v!==2){o.country=o.city===27?CUSTOM:0;o.city=o.city<16?o.city:0;o.v=2}
- if(o&&typeof o==="object"){S={...S,...o,t:{...S.t,...(o.t||{})},ad:{...S.ad,...(o.ad||{}),p:{...S.ad.p,...((o.ad||{}).p||{})}}}}
+ if(o&&typeof o==="object"){S={...S,...o,t:{...S.t,...(o.t||{})},ad:{...S.ad,...(o.ad||{}),p:{...S.ad.p,...((o.ad||{}).p||{})}},rm:{...S.rm,...(o.rm||{}),p:{...S.rm.p,...((o.rm||{}).p||{})}}}}
  if(S.lang!=="ar"&&S.lang!=="en")S.lang=/^ar/i.test(navigator.language||"ar")?"ar":"en";
 };
 
@@ -754,14 +776,17 @@ function renderTimes(){
  const today=dayTimes(p,now);
  let nk=P5.find(k=>today.at[k]>now.getTime()),nat,nh;
  if(nk){nat=today.at[nk];nh=today.P[nk]}else{nk="fajr";const tm=dayTimes(p,new Date(now.getTime()+86400000));nat=tm.at.fajr;nh=tm.P.fajr}
- cur={nk,nat,p,at:today.at,day:today.at.fajr};
+ const zt=zoneParts(p.zone,now),dk=`${zt.y}-${zt.m}-${zt.d}`;
+ const tf=dayTimes(p,new Date(now.getTime()+86400000)).at.fajr;
+ const dl={fajr:today.at.sunrise,dhuhr:today.at.asr,asr:today.at.maghrib,maghrib:today.at.isha,isha:today.at.maghrib+(tf-today.at.maghrib)/2};
+ cur={nk,nat,p,at:today.at,day:today.at.fajr,dl,dk};
  $("times").innerHTML=PKEYS.map(k=>`<li class="${k===nk?"now":""}"><span>${esc(t("p")[k])}</span><b>${fmt(today.P[k])}</b></li>`).join("");
  $("nextLab").textContent=t("nextIn",{c:p.name});
  $("nextName").textContent=t("p")[nk]+" "+fmt(nh);
  renderQibla(p);tick();
 }
 function tick(){
- if(!cur)return;checkAdhan();const s=Math.ceil((cur.nat-Date.now())/1000);
+ if(!cur)return;checkAdhan();checkReminder();const s=Math.ceil((cur.nat-Date.now())/1000);
  if(s<=0){cur=null;setTimeout(renderTimes,1200);return}
  const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
  $("countdown").innerHTML=`<small>${esc(t("left"))}</small><bdi dir="ltr">${N((h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0"))}</bdi>`;
@@ -933,6 +958,36 @@ function checkAdhan(){
     const keys=Object.keys(A.fired);if(keys.length>40)keys.slice(0,keys.length-40).forEach(x=>delete A.fired[x]);
     save();fireAdhan(k,pre)}}}
 }
+/* ---------- تذكير «لسه ماصلتش؟» / "Haven't prayed yet?" ---------- */
+function speak(text){
+ try{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return false;
+  const want=en()?"en":"ar",vs=ss.getVoices()||[];
+  const v=vs.find(x=>/^ar[-_]eg/i.test(x.lang)&&want==="ar")||vs.find(x=>x.lang.toLowerCase().startsWith(want));
+  if(!v&&vs.length&&want==="ar")return false;
+  const u=new SpeechSynthesisUtterance(text);u.lang=v?v.lang:(en()?"en-US":"ar-EG");if(v)u.voice=v;u.rate=.92;
+  ss.cancel();ss.speak(u);return true}catch(e){return false}
+}
+function rmText(k,say){const m=S.rm.min,mw=t("mw")[m]||t("mw")[10];return t(say?"rmSay":"rmMsg",{p:t("p")[k],m:mw,e:t("end")[k]})}
+function fireReminder(k){
+ const msg=rmText(k,false);
+ $("alTxt").textContent=msg;$("alarm").hidden=false;
+ chime();setTimeout(()=>{if(!speak(rmText(k,true)))chime()},1300);
+ notify(msg,cur?t("byTime",{c:cur.p.name}):"");buzz([150,80,150,80,300]);
+}
+function checkReminder(){
+ const R0=S.rm;if(!R0.on||!cur||!cur.dl)return;const now=Date.now();
+ for(const k of P5){if(!R0.p[k])continue;
+  const at=cur.dl[k]-R0.min*60000,key="rm"+cur.dk+k;
+  if(at<=cur.at[k])continue;
+  if(now>=at&&now-at<90000&&!S.ad.fired[key]){S.ad.fired[key]=1;save();fireReminder(k)}}
+}
+function renderRm(){
+ const R0=S.rm;
+ $("rmPr").innerHTML=P5.map(k=>`<button data-p="${k}" aria-pressed="${!!R0.p[k]}">${esc(t("p")[k])}</button>`).join("");
+ $("rmMin").innerHTML=[5,10,15,20,30].map(n=>`<option value="${n}">${esc(t("mw")[n])}</option>`).join("");$("rmMin").value=R0.min;
+ $("rmOn").textContent=R0.on?t("rmDisable"):t("rmEnable");
+ $("rmStatus").textContent=R0.on?t("rmOnTxt"):t("rmOffTxt");
+}
 function renderAd(){
  const A=S.ad;
  $("adPr").innerHTML=P5.map(k=>`<button data-p="${k}" aria-pressed="${!!A.p[k]}">${esc(t("p")[k])}</button>`).join("");
@@ -995,7 +1050,7 @@ function applyLang(){
  const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000);
  hd=HADITH[doy%HADITH.length];$("hDay").textContent=hd[0];$("hDayE").textContent=E?hd[1]:"";$("hDayE").hidden=!E;$("hSrc").textContent=src(SRC[hd[2]]);
  $("goAdhkar").textContent=t("dkBtn",{x:t("dk")[evening()?"evening":"morning"]});
- renderTimes();renderList($("qSearch").value);renderDkSeg();renderDk();renderT();renderDu();renderPr();renderAd();renderLast();syncPlay();offState();
+ renderTimes();renderList($("qSearch").value);renderDkSeg();renderDk();renderT();renderDu();renderPr();renderAd();renderRm();renderLast();syncPlay();offState();
  if(openN&&!$("qRead").hidden)openSurah(openN);
  if(play.n){$("mName").textContent=E?SURAHS[play.n-1][3]:"سورة "+SURAHS[play.n-1][0];if(!play.fail)$("mInfo").textContent=recName(S.rec)}
 }
@@ -1065,7 +1120,16 @@ function start(hotData){
   try{if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission()}catch(e){}
   S.ad.on=1;save();renderAd();toast(t("adOnToast"))};
  $("adTest").onclick=()=>fireAdhan(cur?cur.nk:"dhuhr",0);
- $("alStop").onclick=()=>{stopSound();$("alarm").hidden=true};
+ $("alStop").onclick=()=>{stopSound();try{speechSynthesis.cancel()}catch(e){}$("alarm").hidden=true};
+ $("rmPr").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;S.rm.p[b.dataset.p]=S.rm.p[b.dataset.p]?0:1;save();renderRm()};
+ $("rmMin").onchange=e=>{S.rm.min=+e.target.value;save()};
+ $("rmOn").onclick=async()=>{
+  if(S.rm.on){S.rm.on=0;save();renderRm();return}
+  speak(" ");chime();
+  try{if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission()}catch(e){}
+  S.rm.on=1;save();renderRm();toast(t("adOnToast"))};
+ $("rmTest").onclick=()=>{const k=cur?(P5.find(x=>cur.at[x]<=Date.now()&&cur.dl[x]>Date.now())||"dhuhr"):"dhuhr";fireReminder(k)};
+ document.addEventListener("pointerdown",function once(){try{if(S.rm.on&&"Notification" in window&&Notification.permission==="default")Notification.requestPermission().then(renderRm)}catch(e){}document.removeEventListener("pointerdown",once)},{once:true});
  $("installBtn").onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;$("installBtn").classList.remove("on")};
  $("offBtn").onclick=downloadAll;
 
